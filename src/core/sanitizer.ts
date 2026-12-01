@@ -67,9 +67,11 @@ function redactBearerTokens(text: string): string {
   // - "Authorization: Bearer <token>"
   // - "Bearer: <token>"
   // Pattern matches Bearer (case-insensitive) followed by optional "token:" or ":"
-  // and then a token string (typically 20+ characters)
+  // and then a token string (typically 20+ characters).
+  // The token alphabet is RFC 6750 b64token, so base64 tokens with + / and
+  // = padding, and tokens with ~, are redacted whole instead of leaking a tail.
   return text.replace(
-    /Bearer(?:\s+token)?:?\s+[a-zA-Z0-9._-]{20,}/gi,
+    /Bearer(?:\s+token)?:?\s+[A-Za-z0-9._~+/-]{20,}=*/gi,
     'Bearer [REDACTED_TOKEN]',
   );
 }
