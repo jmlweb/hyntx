@@ -1,3 +1,13 @@
+## [4.1.10](https://github.com/jmlweb/hyntx/compare/v4.1.9...v4.1.10) (2026-12-01)
+
+### Bug Fixes
+
+- **sanitizer:** redact full RFC 6750 Bearer tokens (TSK-012) ([#115](https://github.com/jmlweb/hyntx/issues/115)) ([722dab8](https://github.com/jmlweb/hyntx/commit/722dab8a91476801eba488acd5269f95fc55c8a7))
+
+### Chores
+
+- **backlog:** file and triage CLI password argument redaction gap (RPT-021) ([#114](https://github.com/jmlweb/hyntx/issues/114)) ([3437bdd](https://github.com/jmlweb/hyntx/commit/3437bdd61699c004b8e1032b09b3a59d9eb1c061))
+
 ## [4.1.9](https://github.com/jmlweb/hyntx/compare/v4.1.8...v4.1.9) (2026-11-28)
 
 ### Bug Fixes
