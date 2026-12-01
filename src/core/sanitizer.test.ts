@@ -120,6 +120,30 @@ describe('sanitize', () => {
 
       expect(text).toContain('Bearer [REDACTED_TOKEN]');
     });
+
+    it('redacts a whole base64 token with + / and = padding', () => {
+      const input =
+        'Authorization: Bearer abcdefghijklmnopqrstuvwx+yz/0123456789==';
+      const { text, redacted } = sanitize(input);
+
+      expect(text).toBe('Authorization: Bearer [REDACTED_TOKEN]');
+      expect(redacted).toBe(1);
+    });
+
+    it('redacts a token whose first 20 characters are followed by +', () => {
+      const input = 'Bearer ABCDEFGHIJKLMNOPQRST+leakedTail/more= trailing';
+      const { text } = sanitize(input);
+
+      expect(text).toBe('Bearer [REDACTED_TOKEN] trailing');
+    });
+
+    it('redacts a whole token containing ~', () => {
+      const input =
+        'curl -H "Authorization: Bearer abc123def456~ghi789jkl012~mno"';
+      const { text } = sanitize(input);
+
+      expect(text).toBe('curl -H "Authorization: Bearer [REDACTED_TOKEN]"');
+    });
   });
 
   describe('URL credentials', () => {
