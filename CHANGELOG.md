@@ -1,3 +1,9 @@
+## [4.1.11](https://github.com/jmlweb/hyntx/compare/v4.1.10...v4.1.11) (2026-12-04)
+
+### Bug Fixes
+
+- **sanitizer:** redact openssl, passphrase, keytool and archive passwords (TSK-021) ([#117](https://github.com/jmlweb/hyntx/issues/117)) ([441cbf9](https://github.com/jmlweb/hyntx/commit/441cbf9bdb02ef9d7fd1dc5c800cc1002702e3d4))
+
 ## [4.1.10](https://github.com/jmlweb/hyntx/compare/v4.1.9...v4.1.10) (2026-12-01)
 
 ### Bug Fixes
