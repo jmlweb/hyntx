@@ -1,12 +1,13 @@
 ---
 id: TSK-021
 title: Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted
-status: pending
+status: active
 priority: P2
 tags: []
 created: 2026-12-01
 source: report/RPT-021
 depends-on: []
+started: 2026-12-04
 ---
 
 # Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted
@@ -31,3 +32,4 @@ Extend `redactCommandLineSecrets` in src/core/sanitizer.ts (lines 178-209) so th
 ## Progress Log
 
 - [2026-12-01] Created
+- [2026-12-04] Started

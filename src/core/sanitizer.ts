@@ -168,11 +168,43 @@ function redactSecretAssignments(text: string): string {
   );
 }
 
+const SHELL_ARGUMENT = /"[^"\n]*"|'[^'\n]*'|[^\s"']+/g;
+
+/** `htpasswd [flags] [file] user password`, flags possibly clustered. */
+const HTPASSWD_COMMAND =
+  /((?<![\w.-])htpasswd((?:\s+(?:-C\s+\d+|-[A-Za-z]+))+))((?:\s+(?:"[^"\n]*"|'[^'\n]*'|[^\s"'|;&-][^\s"'|;&]*))+)/g;
+
+/**
+ * Redacts the password argument of `htpasswd -b`. The password is the last of
+ * two positional arguments with `-n` (user, password) and of three without it
+ * (file, user, password).
+ */
+function redactHtpasswdPassword(
+  match: string,
+  commandAndFlags: string,
+  flags: string,
+  positionals: string,
+): string {
+  const flagLetters = flags.replace(/-C\s+\d+/g, '');
+  if (!/-[A-Za-z]*b/.test(flagLetters)) {
+    return match;
+  }
+  const passwordPosition = /-[A-Za-z]*n/.test(flagLetters) ? 1 : 2;
+  const password = [...positionals.matchAll(SHELL_ARGUMENT)][passwordPosition];
+  if (password === undefined || /^["']?(?:\$|\[REDACTED)/.test(password[0])) {
+    return match;
+  }
+  const quote = /^["']/.test(password[0]) ? password[0].charAt(0) : '';
+  const before = positionals.slice(0, password.index);
+  const after = positionals.slice(password.index + password[0].length);
+  return `${commandAndFlags}${before}${quote}[REDACTED_SECRET]${quote}${after}`;
+}
+
 /**
  * Redacts secrets passed on command lines and in HTTP headers: `--password x`,
  * `mysql -pSECRET`, `docker login -p x`, `sshpass -p x`, `redis-cli -a x`,
- * `curl -u user:pass`, `Authorization: Basic ...`,
- * `Cookie: ...`.
+ * `curl -u user:pass`, `openssl -passin pass:x`, `zip -P x`, `7z -px`,
+ * `htpasswd -nb user x`, `Authorization: Basic ...`, `Cookie: ...`.
  *
  * @param text - Text to process
  * @returns Text with command-line and header secrets redacted
@@ -180,7 +212,7 @@ function redactSecretAssignments(text: string): string {
 function redactCommandLineSecrets(text: string): string {
   return text
     .replace(
-      /(--?(?:password|passwd|pass|token|secret|api[-_]?key|access[-_]?token|auth[-_]?token|client[-_]?secret|private[-_]?key)(?:=|\s+))(?!\$|\[REDACTED|-)("[^"\n]*"|'[^'\n]*'|[^\s"']+)/gi,
+      /(--?(?:password|passwd|passphrase|pass|(?:src|dest)?(?:store|key)pass|token|secret|api[-_]?key|access[-_]?token|auth[-_]?token|client[-_]?secret|private[-_]?key)(?:=|\s+))(?!\$|\[REDACTED|-)("[^"\n]*"|'[^'\n]*'|[^\s"']+)/gi,
       '$1[REDACTED_SECRET]',
     )
     .replace(
@@ -196,6 +228,26 @@ function redactCommandLineSecrets(text: string): string {
       /(\bredis-cli\b[^|;&\n]*?\s-a(?:=|\s+)?)(?!\$|\[REDACTED|-)("[^"\n]*"|'[^'\n]*'|[^\s"']+)/g,
       '$1[REDACTED_SECRET]',
     )
+    .replace(
+      // Only the pass: source; env:, file: and fd: name where the secret is.
+      /(\s-pass(?:in|out)?\s+pass:)(?!\$|\[REDACTED)[^\s"']+/g,
+      '$1[REDACTED_SECRET]',
+    )
+    .replace(
+      /(\s-pass(?:in|out)?\s+(["'])pass:)(?!\$|\[REDACTED)[^"'\n]+(?=\2)/g,
+      '$1[REDACTED_SECRET]',
+    )
+    .replace(
+      // Only -P: unzip -p means "extract to stdout".
+      /((?<![\w.-])(?:zip|unzip)\b[^|;&\n]*?\s-P(?:=|\s+))(?!\$|\[REDACTED|-)("[^"\n]*"|'[^'\n]*'|[^\s"']+)/g,
+      '$1[REDACTED_SECRET]',
+    )
+    .replace(
+      // 7z takes the password glued to -p; a bare -p asks for it.
+      /((?<![\w.-])7z[ar]?\b[^|;&\n]*?\s-p)(?!\$|\[REDACTED|\s|-)("[^"\n]*"|'[^'\n]*'|\S+)/g,
+      '$1[REDACTED_SECRET]',
+    )
+    .replace(HTPASSWD_COMMAND, redactHtpasswdPassword)
     .replace(
       /(\bcurl\b[^|;&\n]*?\s(?:-u|--user)[=\s]+)(?!\$|\[REDACTED)("[^"\n]*"|'[^'\n]*'|\S+)/g,
       '$1[REDACTED_SECRET]',

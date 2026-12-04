@@ -4,14 +4,14 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 11 |
-| Active | 0 |
+| Pending | 10 |
+| Active | 1 |
 | Blocked | 0 |
 | Complete | 10 |
 
 ## Active Tasks
 
-_No active tasks._
+- TSK-021: Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted (P2)
 
 ## Pending Tasks
 
@@ -27,7 +27,6 @@ _No active tasks._
 | TSK-017 | Fix: Docker Hub access tokens (dckr_pat_) and GitLab tokens other than glpat- are not redacted | P3 |  | 2026-11-22 |
 | TSK-019 | Fix: Databricks personal access tokens (dapi...) and Square access tokens (sq0atp-) are not redacted | P3 |  | 2026-11-25 |
 | TSK-020 | Fix: Engine failure notes bypass sanitizeReport and leak OLLAMA_HOST credentials into the Report | P3 |  | 2026-11-28 |
-| TSK-021 | Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted | P2 |  | 2026-12-01 |
 
 ## Recently Completed
 
