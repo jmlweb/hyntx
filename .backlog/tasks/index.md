@@ -5,13 +5,13 @@
 | Status | Count |
 |--------|-------|
 | Pending | 10 |
-| Active | 1 |
+| Active | 0 |
 | Blocked | 0 |
-| Complete | 10 |
+| Complete | 11 |
 
 ## Active Tasks
 
-- TSK-021: Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted (P2)
+_No active tasks._
 
 ## Pending Tasks
 
@@ -32,6 +32,7 @@
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-021 | Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted | 2026-12-04 |
 | TSK-012 | Fix: Bearer tokens containing + / = or ~ are only partly redacted | 2026-12-01 |
 | TSK-018 | Fix: age encryption secret keys (AGE-SECRET-KEY-1...) are not redacted | 2026-11-28 |
 | TSK-011 | Fix: Azure storage account keys after 'AccountKey=' are only partly redacted | 2026-11-25 |
@@ -41,4 +42,3 @@
 | TSK-005 | Fix: Passwords given as short flags (docker login -p, sshpass -p, redis-cli -a) are not redacted | 2026-11-13 |
 | TSK-004 | Fix: Slack and Discord webhook URLs are not redacted | 2026-11-10 |
 | TSK-002 | Fix: CI Format Check fails on main because Prettier checks .backlog index files | 2026-11-07 |
-| TSK-001 | Fix: Google API keys ending in '-' are not redacted | 2026-11-05 |
