@@ -4,10 +4,10 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 13 |
+| Pending | 12 |
 | Active | 0 |
 | Blocked | 0 |
-| Complete | 10 |
+| Complete | 11 |
 
 ## Active Tasks
 
@@ -27,7 +27,6 @@ _No active tasks._
 | TSK-017 | Fix: Docker Hub access tokens (dckr_pat_) and GitLab tokens other than glpat- are not redacted | P3 |  | 2026-11-22 |
 | TSK-019 | Fix: Databricks personal access tokens (dapi...) and Square access tokens (sq0atp-) are not redacted | P3 |  | 2026-11-25 |
 | TSK-020 | Fix: Engine failure notes bypass sanitizeReport and leak OLLAMA_HOST credentials into the Report | P3 |  | 2026-11-28 |
-| TSK-021 | Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted | P2 |  | 2026-12-01 |
 | TSK-022 | Fix: Passwords passed to mongosh/mongodump -p, ldapsearch/ldapmodify -w and smbclient -U user%pass are not redacted | P2 |  | 2026-12-04 |
 | TSK-023 | Fix: Atlassian API tokens (ATATT3...) are only partly redacted, leaving long token fragments in the Report | P3 |  | 2026-12-04 |
 
@@ -35,6 +34,7 @@ _No active tasks._
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-021 | Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted | 2026-12-04 |
 | TSK-012 | Fix: Bearer tokens containing + / = or ~ are only partly redacted | 2026-12-01 |
 | TSK-018 | Fix: age encryption secret keys (AGE-SECRET-KEY-1...) are not redacted | 2026-11-28 |
 | TSK-011 | Fix: Azure storage account keys after 'AccountKey=' are only partly redacted | 2026-11-25 |
@@ -44,4 +44,3 @@ _No active tasks._
 | TSK-005 | Fix: Passwords given as short flags (docker login -p, sshpass -p, redis-cli -a) are not redacted | 2026-11-13 |
 | TSK-004 | Fix: Slack and Discord webhook URLs are not redacted | 2026-11-10 |
 | TSK-002 | Fix: CI Format Check fails on main because Prettier checks .backlog index files | 2026-11-07 |
-| TSK-001 | Fix: Google API keys ending in '-' are not redacted | 2026-11-05 |
