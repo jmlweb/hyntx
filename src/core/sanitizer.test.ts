@@ -1202,6 +1202,97 @@ describe('sanitize: review findings', () => {
     expect(sanitize(input).text).toBe(input);
   });
 
+  describe('tool password arguments (RPT-021)', () => {
+    const pw = 'Zq9xW3vT7pL2';
+
+    it.each([
+      [
+        `openssl pkcs12 -export -passout pass:${pw} -out a.p12`,
+        `openssl pkcs12 -export -passout pass:[REDACTED_SECRET] -out a.p12`,
+      ],
+      [
+        `openssl rsa -in k.pem -passin pass:${pw}`,
+        `openssl rsa -in k.pem -passin pass:[REDACTED_SECRET]`,
+      ],
+      [
+        `openssl rsa -in k.pem -passin 'pass:two words'`,
+        `openssl rsa -in k.pem -passin 'pass:[REDACTED_SECRET]'`,
+      ],
+      [
+        `openssl enc -aes-256-cbc -pass pass:${pw} -in f`,
+        `openssl enc -aes-256-cbc -pass [REDACTED_SECRET] -in f`,
+      ],
+      [
+        `gpg --batch --passphrase ${pw} -d f.gpg`,
+        `gpg --batch --passphrase [REDACTED_SECRET] -d f.gpg`,
+      ],
+      [
+        `gpg --batch --passphrase=${pw} -d f.gpg`,
+        `gpg --batch --passphrase=[REDACTED_SECRET] -d f.gpg`,
+      ],
+      [
+        `keytool -importkeystore -storepass ${pw} -keypass ${pw}`,
+        `keytool -importkeystore -storepass [REDACTED_SECRET] -keypass [REDACTED_SECRET]`,
+      ],
+      [
+        `keytool -importkeystore -srcstorepass ${pw} -deststorepass ${pw}`,
+        `keytool -importkeystore -srcstorepass [REDACTED_SECRET] -deststorepass [REDACTED_SECRET]`,
+      ],
+      [`zip -P ${pw} out.zip f`, `zip -P [REDACTED_SECRET] out.zip f`],
+      [
+        `zip -r -P ${pw} out.zip dir`,
+        `zip -r -P [REDACTED_SECRET] out.zip dir`,
+      ],
+      [`unzip -P ${pw} out.zip`, `unzip -P [REDACTED_SECRET] out.zip`],
+      [`7z a -p${pw} out.7z f`, `7z a -p[REDACTED_SECRET] out.7z f`],
+      [`7za x -p${pw} out.7z`, `7za x -p[REDACTED_SECRET] out.7z`],
+      [`htpasswd -nb admin ${pw}`, `htpasswd -nb admin [REDACTED_SECRET]`],
+      [
+        "htpasswd -nb admin 'two words'",
+        "htpasswd -nb admin '[REDACTED_SECRET]'",
+      ],
+      [
+        `htpasswd -b .htpasswd admin ${pw}`,
+        `htpasswd -b .htpasswd admin [REDACTED_SECRET]`,
+      ],
+      [
+        `htpasswd -cbB .htpasswd admin ${pw}`,
+        `htpasswd -cbB .htpasswd admin [REDACTED_SECRET]`,
+      ],
+      [
+        `htpasswd -B -C 12 -b .htpasswd admin ${pw}`,
+        `htpasswd -B -C 12 -b .htpasswd admin [REDACTED_SECRET]`,
+      ],
+    ])('redacts the password in %s', (input, expected) => {
+      const { text } = sanitize(input);
+      expect(text).not.toContain(pw);
+      expect(text).not.toContain('two words');
+      expect(text).toBe(expected);
+    });
+
+    it.each([
+      'ssh -p 2222 deploy@host',
+      'scp -P 2222 a.zip deploy@host:',
+      'zip -r out.zip dir',
+      'unzip -p out.zip file.txt',
+      'unzip -o out.zip -d dist',
+      'tar -cPf backup.zip dir',
+      '7z a -p out.7z f',
+      '7z x out.7z -o/tmp/out',
+      'psql -h db -p 5432 app',
+      'openssl rsa -in k.pem -passin env:KEY_PASS',
+      'openssl rsa -in k.pem -passin file:pw.txt',
+      'gpg --batch --passphrase-file pw.txt -d f.gpg',
+      'gpg --batch --passphrase-fd 0 -d f.gpg',
+      'keytool -list -storepass:env STORE_PASS',
+      'htpasswd -n admin',
+      'htpasswd -B .htpasswd admin',
+      'htpasswd -nb admin $HTPASS',
+    ])('leaves %s unchanged', (input) => {
+      expect(sanitize(input).text).toBe(input);
+    });
+  });
+
   it('redacts a PEM block cut off before its END line', () => {
     const body = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASC'.repeat(5);
     const { text } = sanitize(
