@@ -200,17 +200,34 @@ function redactHtpasswdPassword(
   return `${commandAndFlags}${before}${quote}[REDACTED_SECRET]${quote}${after}`;
 }
 
-/** `mongosh -u admin -p x` and the other MongoDB tools; -p is never the port. */
-const MONGO_PASSWORD_FLAG =
-  /((?<![\w.-])mongo(?:sh|dump|restore|export|import)?(?![\w.-])[^|;&\n]*?\s-p(?:=|\s+))(?!["']?\$|\[REDACTED|-)("[^"\n]*"|'[^'\n]*'|[^\s"']+)/g;
+/**
+ * The text between a tool name and its flag: stops at a pipe, `;` or `&` that
+ * ends the command, but not at one inside quotes (`"(&(uid=bob))"`).
+ */
+const SPAN_TO_FLAG = String.raw`(?:"[^"\n]*"|'[^'\n]*'|[^|;&\n"'])*?`;
+
+const FLAG_VALUE = String.raw`("[^"\n]*"|'[^'\n]*'|[^\s"']+)`;
+
+/**
+ * `mongosh -u admin -p x` and the other MongoDB tools; -p is never the port.
+ * A `host:container` value is docker's -p (`docker run --name mongo -p 1:2`).
+ */
+const MONGO_PASSWORD_FLAG = new RegExp(
+  String.raw`((?<![\w.-])mongo(?:sh|dump|restore|export|import)?(?![\w.-])${SPAN_TO_FLAG}\s-p(?:=|\s+))(?!["']?\$|\[REDACTED|-|[\d.]+:\d+(?::\d+)?(?:\/\w+)?(?![^\s"']))${FLAG_VALUE}`,
+  'g',
+);
 
 /** `ldapsearch -w x`; getopt also accepts it glued (`-wx`). -W prompts. */
-const LDAP_PASSWORD_FLAG =
-  /((?<![\w.-])ldap(?:search|modify|add|delete|passwd)(?![\w.-])[^|;&\n]*?\s-w\s*)(?!["']?\$|\[REDACTED|-)("[^"\n]*"|'[^'\n]*'|[^\s"']+)/g;
+const LDAP_PASSWORD_FLAG = new RegExp(
+  String.raw`((?<![\w.-])ldap(?:search|modify|add|delete|passwd)(?![\w.-])${SPAN_TO_FLAG}\s-w\s*)(?!["']?\$|\[REDACTED|-)${FLAG_VALUE}`,
+  'g',
+);
 
 /** `smbclient -U user%password`; a bare `-U user` makes smbclient prompt. */
-const SMBCLIENT_USER_FLAG =
-  /((?<![\w.-])smbclient(?![\w.-])[^|;&\n]*?\s(?:-U|--user)(?:=|\s+)?)("[^"\n]*"|'[^'\n]*'|[^\s"']+)/g;
+const SMBCLIENT_USER_FLAG = new RegExp(
+  String.raw`((?<![\w.-])smbclient(?![\w.-])${SPAN_TO_FLAG}\s(?:-U|--user)(?:=|\s+)?)${FLAG_VALUE}`,
+  'g',
+);
 
 /** Replaces a shell argument with the redaction marker, keeping its quotes. */
 function redactShellArgument(argument: string): string {

@@ -31,6 +31,7 @@ Add tool-scoped short-flag password rules to `redactCommandLineSecrets` (src/cor
 ## Learnings
 
 - LRN-014: LDAP -w accepts a glued password; mongo -p is never the port
+- LRN-015: Tool-scoped flag rules need a quote-aware span: LDAP filters contain & and |
 ## Progress Log
 
 - [2026-12-04] Created
@@ -42,3 +43,4 @@ Add tool-scoped short-flag password rules to `redactCommandLineSecrets` (src/cor
 - [2026-12-07] criterion 5 — evidence: toBe assertions for all 7 RPT-022 lines; node dist/index.js sanitize repro → every line redacted (2026-12-07)
 - [2026-12-07] criterion 6 — evidence: pnpm check → exit 0; pnpm test → 26 files, 565 tests passed; pnpm build → success (Node 22, NODE_ENV unset) (2026-12-07)
 - [2026-12-07] Completed
+- [2026-12-07] follow-up — evidence: added quote-aware span and docker port-mapping guard; pnpm test → 571 passed; docker run --name mongo -p 27017:27017 unchanged; ldapsearch with "(&(uid=bob))" filter redacted (2026-12-07)

@@ -1346,6 +1346,22 @@ describe('sanitize: review findings', () => {
         `ldappasswd -x -D cn=admin -w [REDACTED_SECRET] -S uid=bob,dc=x`,
       ],
       [
+        `ldapsearch -x -b dc=x "(&(uid=bob))" -D cn=admin -w ${pw}`,
+        `ldapsearch -x -b dc=x "(&(uid=bob))" -D cn=admin -w [REDACTED_SECRET]`,
+      ],
+      [
+        `ldapsearch -x -b dc=x '(|(uid=a)(uid=b))' -w ${pw}`,
+        `ldapsearch -x -b dc=x '(|(uid=a)(uid=b))' -w [REDACTED_SECRET]`,
+      ],
+      [
+        `ldapsearch -x -w${pw} -b dc=x`,
+        `ldapsearch -x -w[REDACTED_SECRET] -b dc=x`,
+      ],
+      [
+        `mongosh "mongodb://h/?a=1&b=2" -u admin -p ${pw}`,
+        `mongosh "mongodb://h/?a=1&b=2" -u admin -p [REDACTED_SECRET]`,
+      ],
+      [
         `smbclient -U admin%${pw} //srv/share`,
         `smbclient -U admin%[REDACTED_SECRET] //srv/share`,
       ],
@@ -1379,6 +1395,8 @@ describe('sanitize: review findings', () => {
       'smbclient -L srv -N',
       'mongosh mydb && mkdir -p out',
       'ldapsearch -x -b dc=x | fold -w 80',
+      'docker run -d --name mongo -p 27017:27017 mongo:7',
+      'docker run --name mongo -p 127.0.0.1:27017:27017/tcp mongo:7',
     ])('leaves %s unchanged', (input) => {
       expect(sanitize(input).text).toBe(input);
     });
