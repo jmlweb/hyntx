@@ -201,10 +201,66 @@ function redactHtpasswdPassword(
 }
 
 /**
+ * The text between a tool name and its flag: stops at a pipe, `;` or `&` that
+ * ends the command, but not at one inside quotes (`"(&(uid=bob))"`).
+ */
+const SPAN_TO_FLAG = String.raw`(?:"[^"\n]*"|'[^'\n]*'|[^|;&\n"'])*?`;
+
+const FLAG_VALUE = String.raw`("[^"\n]*"|'[^'\n]*'|[^\s"']+)`;
+
+/**
+ * `mongosh -u admin -p x` and the other MongoDB tools; -p is never the port.
+ * A `host:container` value is docker's -p (`docker run --name mongo -p 1:2`).
+ */
+const MONGO_PASSWORD_FLAG = new RegExp(
+  String.raw`((?<![\w.-])mongo(?:sh|dump|restore|export|import)?(?![\w.-])${SPAN_TO_FLAG}\s-p(?:=|\s+))(?!["']?\$|\[REDACTED|-|[\d.]+:\d+(?::\d+)?(?:\/\w+)?(?![^\s"']))${FLAG_VALUE}`,
+  'g',
+);
+
+/** `ldapsearch -w x`; getopt also accepts it glued (`-wx`). -W prompts. */
+const LDAP_PASSWORD_FLAG = new RegExp(
+  String.raw`((?<![\w.-])ldap(?:search|modify|add|delete|passwd)(?![\w.-])${SPAN_TO_FLAG}\s-w\s*)(?!["']?\$|\[REDACTED|-)${FLAG_VALUE}`,
+  'g',
+);
+
+/** `smbclient -U user%password`; a bare `-U user` makes smbclient prompt. */
+const SMBCLIENT_USER_FLAG = new RegExp(
+  String.raw`((?<![\w.-])smbclient(?![\w.-])${SPAN_TO_FLAG}\s(?:-U|--user)(?:=|\s+)?)${FLAG_VALUE}`,
+  'g',
+);
+
+/** Replaces a shell argument with the redaction marker, keeping its quotes. */
+function redactShellArgument(argument: string): string {
+  const quote = /^["']/.test(argument) ? argument.charAt(0) : '';
+  return `${quote}[REDACTED_SECRET]${quote}`;
+}
+
+function redactFlagValue(_match: string, flag: string, value: string): string {
+  return `${flag}${redactShellArgument(value)}`;
+}
+
+/** Keeps the user of `user%password` and redacts the password after `%`. */
+function redactSmbclientPassword(
+  match: string,
+  flag: string,
+  credentials: string,
+): string {
+  const quote = /^["']/.test(credentials) ? credentials.charAt(0) : '';
+  const inner = quote === '' ? credentials : credentials.slice(1, -1);
+  const separator = inner.indexOf('%');
+  const password = inner.slice(separator + 1);
+  if (separator === -1 || /^(?:\$|\[REDACTED)/.test(password)) {
+    return match;
+  }
+  return `${flag}${quote}${inner.slice(0, separator + 1)}[REDACTED_SECRET]${quote}`;
+}
+
+/**
  * Redacts secrets passed on command lines and in HTTP headers: `--password x`,
  * `mysql -pSECRET`, `docker login -p x`, `sshpass -p x`, `redis-cli -a x`,
  * `curl -u user:pass`, `openssl -passin pass:x`, `zip -P x`, `7z -px`,
- * `htpasswd -nb user x`, `Authorization: Basic ...`, `Cookie: ...`.
+ * `htpasswd -nb user x`, `mongosh -p x`, `ldapsearch -w x`,
+ * `smbclient -U user%x`, `Authorization: Basic ...`, `Cookie: ...`.
  *
  * @param text - Text to process
  * @returns Text with command-line and header secrets redacted
@@ -248,6 +304,9 @@ function redactCommandLineSecrets(text: string): string {
       '$1[REDACTED_SECRET]',
     )
     .replace(HTPASSWD_COMMAND, redactHtpasswdPassword)
+    .replace(MONGO_PASSWORD_FLAG, redactFlagValue)
+    .replace(LDAP_PASSWORD_FLAG, redactFlagValue)
+    .replace(SMBCLIENT_USER_FLAG, redactSmbclientPassword)
     .replace(
       /(\bcurl\b[^|;&\n]*?\s(?:-u|--user)[=\s]+)(?!\$|\[REDACTED)("[^"\n]*"|'[^'\n]*'|\S+)/g,
       '$1[REDACTED_SECRET]',
