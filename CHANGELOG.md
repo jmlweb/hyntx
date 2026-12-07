@@ -1,3 +1,13 @@
+## [4.1.12](https://github.com/jmlweb/hyntx/compare/v4.1.11...v4.1.12) (2026-12-07)
+
+### Bug Fixes
+
+- **sanitizer:** redact mongo -p, ldap -w and smbclient user%pass passwords (TSK-022) ([#119](https://github.com/jmlweb/hyntx/issues/119)) ([8801346](https://github.com/jmlweb/hyntx/commit/8801346d94ce5af7ae066dd53a5abeaca7aabdfb))
+
+### Chores
+
+- **backlog:** file and triage RPT-022 and RPT-023 sanitizer redaction gaps ([#116](https://github.com/jmlweb/hyntx/issues/116)) ([8da3dd0](https://github.com/jmlweb/hyntx/commit/8da3dd079bc8cfbb8340634a3f7033ced5c4c176))
+
 ## [4.1.11](https://github.com/jmlweb/hyntx/compare/v4.1.10...v4.1.11) (2026-12-04)
 
 ### Bug Fixes
