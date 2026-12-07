@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 12 |
+| Pending | 15 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 11 |
@@ -29,6 +29,9 @@ _No active tasks._
 | TSK-020 | Fix: Engine failure notes bypass sanitizeReport and leak OLLAMA_HOST credentials into the Report | P3 |  | 2026-11-28 |
 | TSK-022 | Fix: Passwords passed to mongosh/mongodump -p, ldapsearch/ldapmodify -w and smbclient -U user%pass are not redacted | P2 |  | 2026-12-04 |
 | TSK-023 | Fix: Atlassian API tokens (ATATT3...) are only partly redacted, leaving long token fragments in the Report | P3 |  | 2026-12-04 |
+| TSK-024 | Fix: AWS secret access keys set with 'aws configure set' are not redacted | P2 |  | 2026-12-07 |
+| TSK-025 | Fix: ssh-keygen passphrases passed with -N or -P are not redacted | P2 |  | 2026-12-07 |
+| TSK-026 | Fix: New Relic user API keys (NRAK-) and HubSpot private app tokens (pat-na1-) are not redacted | P3 |  | 2026-12-07 |
 
 ## Recently Completed
 
