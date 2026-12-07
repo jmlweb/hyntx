@@ -1293,6 +1293,97 @@ describe('sanitize: review findings', () => {
     });
   });
 
+  describe('database and directory client passwords (RPT-022)', () => {
+    const pw = 'Zq9xW3vT7pL2';
+
+    it.each([
+      [
+        `mongosh "mongodb://localhost" -u admin -p ${pw}`,
+        `mongosh "mongodb://localhost" -u admin -p [REDACTED_SECRET]`,
+      ],
+      [
+        `mongosh -u admin -p ${pw} mydb`,
+        `mongosh -u admin -p [REDACTED_SECRET] mydb`,
+      ],
+      [
+        `mongo --host h -u admin -p ${pw}`,
+        `mongo --host h -u admin -p [REDACTED_SECRET]`,
+      ],
+      [
+        `mongodump -u admin -p ${pw} --db x`,
+        `mongodump -u admin -p [REDACTED_SECRET] --db x`,
+      ],
+      [
+        `mongorestore -u admin -p ${pw} dump/`,
+        `mongorestore -u admin -p [REDACTED_SECRET] dump/`,
+      ],
+      [
+        `mongoexport -u admin -p '${pw}' -c users`,
+        `mongoexport -u admin -p '[REDACTED_SECRET]' -c users`,
+      ],
+      [
+        `mongoimport -u admin -p=${pw} -c users f.json`,
+        `mongoimport -u admin -p=[REDACTED_SECRET] -c users f.json`,
+      ],
+      [
+        `ldapsearch -D cn=admin -w ${pw} -b dc=x`,
+        `ldapsearch -D cn=admin -w [REDACTED_SECRET] -b dc=x`,
+      ],
+      [
+        `ldapmodify -x -D cn=admin,dc=x -w ${pw} -f a.ldif`,
+        `ldapmodify -x -D cn=admin,dc=x -w [REDACTED_SECRET] -f a.ldif`,
+      ],
+      [
+        `ldapadd -x -D cn=admin -w "${pw}" -f a.ldif`,
+        `ldapadd -x -D cn=admin -w "[REDACTED_SECRET]" -f a.ldif`,
+      ],
+      [
+        `ldapdelete -x -D cn=admin -w ${pw} uid=bob,dc=x`,
+        `ldapdelete -x -D cn=admin -w [REDACTED_SECRET] uid=bob,dc=x`,
+      ],
+      [
+        `ldappasswd -x -D cn=admin -w ${pw} -S uid=bob,dc=x`,
+        `ldappasswd -x -D cn=admin -w [REDACTED_SECRET] -S uid=bob,dc=x`,
+      ],
+      [
+        `smbclient -U admin%${pw} //srv/share`,
+        `smbclient -U admin%[REDACTED_SECRET] //srv/share`,
+      ],
+      [
+        `smbclient //srv/share -U admin%${pw}`,
+        `smbclient //srv/share -U admin%[REDACTED_SECRET]`,
+      ],
+      [
+        `smbclient -U 'DOM\\admin%${pw}' //srv/share`,
+        `smbclient -U 'DOM\\admin%[REDACTED_SECRET]' //srv/share`,
+      ],
+      [
+        `smbclient --user=admin%${pw} //srv/share`,
+        `smbclient --user=admin%[REDACTED_SECRET] //srv/share`,
+      ],
+    ])('redacts the password in %s', (input, expected) => {
+      const { text } = sanitize(input);
+      expect(text).not.toContain(pw);
+      expect(text).toBe(expected);
+    });
+
+    it.each([
+      'mkdir -p src/core/utils',
+      'ls -w 80',
+      'mongosh --port 27017 mydb',
+      'mongodump -u admin -p $MONGO_PW --db x',
+      'ldapsearch -x -D cn=admin -W -b dc=x',
+      'ldapsearch -x -D cn=admin -w $LDAP_PW -b dc=x',
+      'ldapsearch -x -y pw.txt -b dc=x',
+      'smbclient -U admin //srv/share',
+      'smbclient -L srv -N',
+      'mongosh mydb && mkdir -p out',
+      'ldapsearch -x -b dc=x | fold -w 80',
+    ])('leaves %s unchanged', (input) => {
+      expect(sanitize(input).text).toBe(input);
+    });
+  });
+
   it('redacts a PEM block cut off before its END line', () => {
     const body = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASC'.repeat(5);
     const { text } = sanitize(
