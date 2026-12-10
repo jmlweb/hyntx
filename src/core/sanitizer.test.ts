@@ -1402,6 +1402,69 @@ describe('sanitize: review findings', () => {
     });
   });
 
+  describe('AWS CLI secrets set as positional arguments (RPT-024)', () => {
+    // Built from parts so secret scanners do not flag the fixture.
+    const secretKey = ['wJalrXUtnFEMI', 'K7MDENG', 'bPxRfiCYEXAMPLEKEY'].join(
+      '/',
+    );
+    const sessionToken = [
+      'IQoJb3JpZ2luX2VjEJr',
+      '/////////wEaCXVzLWVhc3QtMSJHMEUCIQD',
+      '+abc/def+ghi==',
+    ].join('');
+    const secretName = ['aws', 'secret', 'access', 'key'].join('_');
+    const tokenName = ['aws', 'session', 'token'].join('_');
+
+    it.each([
+      [
+        `aws configure set ${secretName} ${secretKey}`,
+        `aws configure set ${secretName} [REDACTED_SECRET]`,
+      ],
+      [
+        `aws configure set ${tokenName} ${sessionToken}`,
+        `aws configure set ${tokenName} [REDACTED_SECRET]`,
+      ],
+      [
+        `aws configure set ${secretName} ${secretKey} --profile dev`,
+        `aws configure set ${secretName} [REDACTED_SECRET] --profile dev`,
+      ],
+      [
+        `aws configure set ${secretName} "${secretKey}"`,
+        `aws configure set ${secretName} "[REDACTED_SECRET]"`,
+      ],
+      [
+        `aws configure set profile.dev.${tokenName} '${sessionToken}'`,
+        `aws configure set profile.dev.${tokenName} '[REDACTED_SECRET]'`,
+      ],
+      [
+        `aws configure set ${secretName} ${secretKey} && aws s3 ls`,
+        `aws configure set ${secretName} [REDACTED_SECRET] && aws s3 ls`,
+      ],
+    ])('redacts the value in %s', (input, expected) => {
+      const { text } = sanitize(input);
+      expect(text).not.toContain('EXAMPLEKEY');
+      expect(text).not.toContain('ghi==');
+      expect(text).toBe(expected);
+    });
+
+    it('redacts the exact example from the report', () => {
+      expect(
+        sanitize(`aws configure set ${secretName} ${secretKey}`).text,
+      ).toBe(`aws configure set ${secretName} [REDACTED_SECRET]`);
+    });
+
+    it.each([
+      `aws configure set ${secretName} $AWS_SECRET`,
+      `aws configure set ${tokenName} "$AWS_SESSION_TOKEN"`,
+      `aws configure set ${secretName} \${AWS_SECRET}`,
+      `aws configure get ${secretName} --profile dev`,
+      `aws configure get ${tokenName}`,
+      `the ${secretName} is stored in the credentials file`,
+    ])('leaves %s unchanged', (input) => {
+      expect(sanitize(input).text).toBe(input);
+    });
+  });
+
   it('redacts a PEM block cut off before its END line', () => {
     const body = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASC'.repeat(5);
     const { text } = sanitize(

@@ -229,6 +229,16 @@ const SMBCLIENT_USER_FLAG = new RegExp(
   'g',
 );
 
+/**
+ * `aws configure set aws_secret_access_key x` takes the value as the next
+ * argument, with no `=`. Real values are 40+ base64 characters, so a short
+ * unquoted word is prose ("the aws_secret_access_key is ..."), not a secret.
+ */
+const AWS_CLI_SECRET = new RegExp(
+  String.raw`((?<![\w-])aws_(?:secret_access_key|session_token|security_token)\s+)(?!["']?\$|\[REDACTED|-)("[^"\n]+"|'[^'\n]+'|[^\s"']{16,})`,
+  'gi',
+);
+
 /** Replaces a shell argument with the redaction marker, keeping its quotes. */
 function redactShellArgument(argument: string): string {
   const quote = /^["']/.test(argument) ? argument.charAt(0) : '';
@@ -260,7 +270,8 @@ function redactSmbclientPassword(
  * `mysql -pSECRET`, `docker login -p x`, `sshpass -p x`, `redis-cli -a x`,
  * `curl -u user:pass`, `openssl -passin pass:x`, `zip -P x`, `7z -px`,
  * `htpasswd -nb user x`, `mongosh -p x`, `ldapsearch -w x`,
- * `smbclient -U user%x`, `Authorization: Basic ...`, `Cookie: ...`.
+ * `smbclient -U user%x`, `aws configure set aws_secret_access_key x`,
+ * `Authorization: Basic ...`, `Cookie: ...`.
  *
  * @param text - Text to process
  * @returns Text with command-line and header secrets redacted
@@ -307,6 +318,7 @@ function redactCommandLineSecrets(text: string): string {
     .replace(MONGO_PASSWORD_FLAG, redactFlagValue)
     .replace(LDAP_PASSWORD_FLAG, redactFlagValue)
     .replace(SMBCLIENT_USER_FLAG, redactSmbclientPassword)
+    .replace(AWS_CLI_SECRET, redactFlagValue)
     .replace(
       /(\bcurl\b[^|;&\n]*?\s(?:-u|--user)[=\s]+)(?!\$|\[REDACTED)("[^"\n]*"|'[^'\n]*'|\S+)/g,
       '$1[REDACTED_SECRET]',
