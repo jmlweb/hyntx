@@ -1,3 +1,15 @@
+## [4.1.13](https://github.com/jmlweb/hyntx/compare/v4.1.12...v4.1.13) (2026-12-10)
+
+### Bug Fixes
+
+- **sanitizer:** redact AWS secrets passed to aws configure set (TSK-024) ([#121](https://github.com/jmlweb/hyntx/issues/121)) ([2bf509b](https://github.com/jmlweb/hyntx/commit/2bf509bdd36980d90ead1454ed2409e6d5962d71))
+
+### Chores
+
+- **backlog:** file and triage RPT-024 to RPT-026 sanitizer redaction gaps ([#118](https://github.com/jmlweb/hyntx/issues/118)) ([49b9109](https://github.com/jmlweb/hyntx/commit/49b91094cec9371d4560a703c4e0e23b5e420b04))
+- **backlog:** file and triage RPT-027 daily history merge gap ([#120](https://github.com/jmlweb/hyntx/issues/120)) ([24925bc](https://github.com/jmlweb/hyntx/commit/24925bca359ea459d4d0612ec3379bd7350dc6f6))
+- **deps:** upgrade dependencies to latest compatible versions ([#122](https://github.com/jmlweb/hyntx/issues/122)) ([ad57c15](https://github.com/jmlweb/hyntx/commit/ad57c157ba1a011b7f60c2f286a8ba7ac16fed54))
+
 ## [4.1.12](https://github.com/jmlweb/hyntx/compare/v4.1.11...v4.1.12) (2026-12-07)
 
 ### Bug Fixes
