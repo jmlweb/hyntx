@@ -4,10 +4,10 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 14 |
+| Pending | 13 |
 | Active | 0 |
 | Blocked | 0 |
-| Complete | 12 |
+| Complete | 13 |
 
 ## Active Tasks
 
@@ -28,7 +28,6 @@ _No active tasks._
 | TSK-019 | Fix: Databricks personal access tokens (dapi...) and Square access tokens (sq0atp-) are not redacted | P3 |  | 2026-11-25 |
 | TSK-020 | Fix: Engine failure notes bypass sanitizeReport and leak OLLAMA_HOST credentials into the Report | P3 |  | 2026-11-28 |
 | TSK-023 | Fix: Atlassian API tokens (ATATT3...) are only partly redacted, leaving long token fragments in the Report | P3 |  | 2026-12-04 |
-| TSK-024 | Fix: AWS secret access keys set with 'aws configure set' are not redacted | P2 |  | 2026-12-07 |
 | TSK-025 | Fix: ssh-keygen passphrases passed with -N or -P are not redacted | P2 |  | 2026-12-07 |
 | TSK-026 | Fix: New Relic user API keys (NRAK-) and HubSpot private app tokens (pat-na1-) are not redacted | P3 |  | 2026-12-07 |
 
@@ -36,6 +35,7 @@ _No active tasks._
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-024 | Fix: AWS secret access keys set with 'aws configure set' are not redacted | 2026-12-10 |
 | TSK-022 | Fix: Passwords passed to mongosh/mongodump -p, ldapsearch/ldapmodify -w and smbclient -U user%pass are not redacted | 2026-12-07 |
 | TSK-021 | Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted | 2026-12-04 |
 | TSK-012 | Fix: Bearer tokens containing + / = or ~ are only partly redacted | 2026-12-01 |
@@ -45,4 +45,3 @@ _No active tasks._
 | TSK-008 | Fix: International phone numbers written with spaces are not redacted | 2026-11-19 |
 | TSK-007 | Fix: SendGrid API keys (SG.) are not redacted when they appear bare | 2026-11-16 |
 | TSK-005 | Fix: Passwords given as short flags (docker login -p, sshpass -p, redis-cli -a) are not redacted | 2026-11-13 |
-| TSK-004 | Fix: Slack and Discord webhook URLs are not redacted | 2026-11-10 |
