@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 14 |
+| Pending | 15 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 12 |
@@ -31,6 +31,7 @@ _No active tasks._
 | TSK-024 | Fix: AWS secret access keys set with 'aws configure set' are not redacted | P2 |  | 2026-12-07 |
 | TSK-025 | Fix: ssh-keygen passphrases passed with -N or -P are not redacted | P2 |  | 2026-12-07 |
 | TSK-026 | Fix: New Relic user API keys (NRAK-) and HubSpot private app tokens (pat-na1-) are not redacted | P3 |  | 2026-12-07 |
+| TSK-027 | Fix: A stored daily history point missing turns or toolCalls is never replaced, freezing that day in daily.json and Report.daily | P4 |  | 2026-12-10 |
 
 ## Recently Completed
 
