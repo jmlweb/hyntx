@@ -239,6 +239,34 @@ const AWS_CLI_SECRET = new RegExp(
   'gi',
 );
 
+/**
+ * An `ssh-keygen` command up to the pipe, `;` or `&` that ends it. It can
+ * carry two passphrases (`-p -P old -N new`), so its flags are walked as a
+ * whole rather than matched one per tool name.
+ */
+const SSH_KEYGEN_COMMAND = new RegExp(
+  String.raw`(?<![\w.-])ssh-keygen(?![\w.-])(?:"[^"\n]*"|'[^'\n]*'|[^|;&\n"'])*`,
+  'g',
+);
+
+/**
+ * `-N` (new) and `-P` (old passphrase), possibly glued. Quoted arguments are
+ * matched first so a `-N` inside a comment (`-C "a -N b"`) is skipped. An
+ * empty passphrase or a variable is not a secret.
+ */
+const SSH_KEYGEN_PASSPHRASE_FLAG = new RegExp(
+  String.raw`("[^"\n]*"|'[^'\n]*')|(\s-[NP]\s*)(?!["']?\$|\[REDACTED|-|""|'')${FLAG_VALUE}`,
+  'g',
+);
+
+function redactSshKeygenPassphrases(command: string): string {
+  return command.replace(
+    SSH_KEYGEN_PASSPHRASE_FLAG,
+    (match: string, quoted: string | undefined, flag: string, value: string) =>
+      quoted === undefined ? `${flag}${redactShellArgument(value)}` : match,
+  );
+}
+
 /** Replaces a shell argument with the redaction marker, keeping its quotes. */
 function redactShellArgument(argument: string): string {
   const quote = /^["']/.test(argument) ? argument.charAt(0) : '';
@@ -271,6 +299,7 @@ function redactSmbclientPassword(
  * `curl -u user:pass`, `openssl -passin pass:x`, `zip -P x`, `7z -px`,
  * `htpasswd -nb user x`, `mongosh -p x`, `ldapsearch -w x`,
  * `smbclient -U user%x`, `aws configure set aws_secret_access_key x`,
+ * `ssh-keygen -P old -N new`,
  * `Authorization: Basic ...`, `Cookie: ...`.
  *
  * @param text - Text to process
@@ -319,6 +348,7 @@ function redactCommandLineSecrets(text: string): string {
     .replace(LDAP_PASSWORD_FLAG, redactFlagValue)
     .replace(SMBCLIENT_USER_FLAG, redactSmbclientPassword)
     .replace(AWS_CLI_SECRET, redactFlagValue)
+    .replace(SSH_KEYGEN_COMMAND, redactSshKeygenPassphrases)
     .replace(
       /(\bcurl\b[^|;&\n]*?\s(?:-u|--user)[=\s]+)(?!\$|\[REDACTED)("[^"\n]*"|'[^'\n]*'|\S+)/g,
       '$1[REDACTED_SECRET]',
