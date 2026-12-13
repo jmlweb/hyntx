@@ -1465,6 +1465,62 @@ describe('sanitize: review findings', () => {
     });
   });
 
+  describe('ssh-keygen passphrases (RPT-025)', () => {
+    it('redacts the old and the new passphrase from the report', () => {
+      expect(sanitize('ssh-keygen -p -P oldpass -N newpass -f k').text).toBe(
+        'ssh-keygen -p -P [REDACTED_SECRET] -N [REDACTED_SECRET] -f k',
+      );
+    });
+
+    it.each([
+      [
+        'ssh-keygen -t ed25519 -N hunter2 -f k',
+        'ssh-keygen -t ed25519 -N [REDACTED_SECRET] -f k',
+      ],
+      [
+        "ssh-keygen -t ed25519 -N 'two words' -f k",
+        "ssh-keygen -t ed25519 -N '[REDACTED_SECRET]' -f k",
+      ],
+      [
+        'ssh-keygen -t ed25519 -N "two words" -f k',
+        'ssh-keygen -t ed25519 -N "[REDACTED_SECRET]" -f k',
+      ],
+      [
+        "ssh-keygen -p -P 'old one' -N 'new one' -f k",
+        "ssh-keygen -p -P '[REDACTED_SECRET]' -N '[REDACTED_SECRET]' -f k",
+      ],
+      [
+        '/usr/bin/ssh-keygen -N hunter2 -f k && ls -N x',
+        '/usr/bin/ssh-keygen -N [REDACTED_SECRET] -f k && ls -N x',
+      ],
+      [
+        'ssh-keygen -t ed25519 -C "a|b" -N hunter2 -f k',
+        'ssh-keygen -t ed25519 -C "a|b" -N [REDACTED_SECRET] -f k',
+      ],
+    ])('redacts the passphrases in %s', (input, expected) => {
+      const { text } = sanitize(input);
+      expect(text).not.toContain('hunter2');
+      expect(text).not.toContain('words');
+      expect(text).toBe(expected);
+    });
+
+    it.each([
+      'ssh-keygen -t ed25519 -N "" -f k',
+      "ssh-keygen -t ed25519 -N '' -f k",
+      'ssh-keygen -t ed25519 -N "$PASS" -f k',
+      'ssh-keygen -t ed25519 -N $PASS -f k',
+      'ssh-keygen -p -P "${OLD}" -N "$NEW" -f k',
+      'ssh-keygen -l -f k.pub',
+      'ls -N notes',
+      'ssh-agent -P allowed && ls -N x',
+      'ssh-keygen -l -f k.pub; ls -N x',
+      'my-ssh-keygen -N notsecret',
+      'ssh-keygen -t ed25519 -C "key -N plain" -f k',
+    ])('leaves %s unchanged', (input) => {
+      expect(sanitize(input).text).toBe(input);
+    });
+  });
+
   it('redacts a PEM block cut off before its END line', () => {
     const body = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASC'.repeat(5);
     const { text } = sanitize(
