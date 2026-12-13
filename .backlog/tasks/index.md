@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 13 |
+| Pending | 15 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 14 |
@@ -30,6 +30,8 @@ _No active tasks._
 | TSK-023 | Fix: Atlassian API tokens (ATATT3...) are only partly redacted, leaving long token fragments in the Report | P3 |  | 2026-12-04 |
 | TSK-026 | Fix: New Relic user API keys (NRAK-) and HubSpot private app tokens (pat-na1-) are not redacted | P3 |  | 2026-12-07 |
 | TSK-027 | Fix: A stored daily history point missing turns or toolCalls is never replaced, freezing that day in daily.json and Report.daily | P4 |  | 2026-12-10 |
+| TSK-028 | Fix: Bare Resend API keys (re_), Vercel Blob tokens (vercel_blob_rw_) and Supabase secret keys (sb_secret_) are not redacted | P3 |  | 2026-12-13 |
+| TSK-029 | Fix: OLLAMA_HOST without a port resolves to port 80, so the Ollama-documented OLLAMA_HOST=0.0.0.0 breaks --engine ollama | P3 |  | 2026-12-13 |
 
 ## Recently Completed
 
