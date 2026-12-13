@@ -4,10 +4,10 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 16 |
+| Pending | 15 |
 | Active | 0 |
 | Blocked | 0 |
-| Complete | 13 |
+| Complete | 14 |
 
 ## Active Tasks
 
@@ -28,7 +28,6 @@ _No active tasks._
 | TSK-019 | Fix: Databricks personal access tokens (dapi...) and Square access tokens (sq0atp-) are not redacted | P3 |  | 2026-11-25 |
 | TSK-020 | Fix: Engine failure notes bypass sanitizeReport and leak OLLAMA_HOST credentials into the Report | P3 |  | 2026-11-28 |
 | TSK-023 | Fix: Atlassian API tokens (ATATT3...) are only partly redacted, leaving long token fragments in the Report | P3 |  | 2026-12-04 |
-| TSK-025 | Fix: ssh-keygen passphrases passed with -N or -P are not redacted | P2 |  | 2026-12-07 |
 | TSK-026 | Fix: New Relic user API keys (NRAK-) and HubSpot private app tokens (pat-na1-) are not redacted | P3 |  | 2026-12-07 |
 | TSK-027 | Fix: A stored daily history point missing turns or toolCalls is never replaced, freezing that day in daily.json and Report.daily | P4 |  | 2026-12-10 |
 | TSK-028 | Fix: Bare Resend API keys (re_), Vercel Blob tokens (vercel_blob_rw_) and Supabase secret keys (sb_secret_) are not redacted | P3 |  | 2026-12-13 |
@@ -38,6 +37,7 @@ _No active tasks._
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-025 | Fix: ssh-keygen passphrases passed with -N or -P are not redacted | 2026-12-13 |
 | TSK-024 | Fix: AWS secret access keys set with 'aws configure set' are not redacted | 2026-12-10 |
 | TSK-022 | Fix: Passwords passed to mongosh/mongodump -p, ldapsearch/ldapmodify -w and smbclient -U user%pass are not redacted | 2026-12-07 |
 | TSK-021 | Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted | 2026-12-04 |
@@ -47,4 +47,3 @@ _No active tasks._
 | TSK-009 | Fix: IBAN bank account numbers are not redacted | 2026-11-22 |
 | TSK-008 | Fix: International phone numbers written with spaces are not redacted | 2026-11-19 |
 | TSK-007 | Fix: SendGrid API keys (SG.) are not redacted when they appear bare | 2026-11-16 |
-| TSK-005 | Fix: Passwords given as short flags (docker login -p, sshpass -p, redis-cli -a) are not redacted | 2026-11-13 |

@@ -1,3 +1,9 @@
+## [4.1.14](https://github.com/jmlweb/hyntx/compare/v4.1.13...v4.1.14) (2026-12-13)
+
+### Bug Fixes
+
+- **sanitizer:** redact ssh-keygen passphrases passed with -N or -P (TSK-025) ([#124](https://github.com/jmlweb/hyntx/issues/124)) ([3c63009](https://github.com/jmlweb/hyntx/commit/3c63009a6d7d0bd60dab70447352b14c78054ae6))
+
 ## [4.1.13](https://github.com/jmlweb/hyntx/compare/v4.1.12...v4.1.13) (2026-12-10)
 
 ### Bug Fixes
