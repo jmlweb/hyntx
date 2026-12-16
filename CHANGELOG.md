@@ -1,3 +1,14 @@
+## [4.1.15](https://github.com/jmlweb/hyntx/compare/v4.1.14...v4.1.15) (2026-12-16)
+
+### Bug Fixes
+
+- **sanitizer:** redact GOCSPX-, whsec_ and xapp- secrets (TSK-013) ([#126](https://github.com/jmlweb/hyntx/issues/126)) ([1acdb6c](https://github.com/jmlweb/hyntx/commit/1acdb6c1e0a9a71336a63c4ab9a51bf35f7fd9d8))
+
+### Chores
+
+- **backlog:** file and triage RPT-028 and RPT-029 ([#123](https://github.com/jmlweb/hyntx/issues/123)) ([ec03f37](https://github.com/jmlweb/hyntx/commit/ec03f3702cfc425c313bf514293cf16c3077b049))
+- **backlog:** file and triage RPT-030 (unreadable daily history overwritten) ([#125](https://github.com/jmlweb/hyntx/issues/125)) ([8ab909a](https://github.com/jmlweb/hyntx/commit/8ab909a70f6a5ea149f424694b9c92b1766bf214))
+
 ## [4.1.14](https://github.com/jmlweb/hyntx/compare/v4.1.13...v4.1.14) (2026-12-13)
 
 ### Bug Fixes
