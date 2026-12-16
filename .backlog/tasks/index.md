@@ -4,10 +4,10 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 15 |
+| Pending | 14 |
 | Active | 0 |
 | Blocked | 0 |
-| Complete | 14 |
+| Complete | 15 |
 
 ## Active Tasks
 
@@ -20,7 +20,6 @@ _No active tasks._
 | TSK-003 | Fix: Dev install fails on Node 22.0-22.17 despite documented Node 22 support | P4 |  | 2026-10-30 |
 | TSK-006 | Fix: AWS temporary access key IDs (ASIA...) are not redacted | P4 |  | 2026-11-02 |
 | TSK-010 | Fix: Huge --days values report 'No sessions found' (exit 2) instead of a usage error | P4 |  | 2026-11-07 |
-| TSK-013 | Fix: Google OAuth client secrets (GOCSPX-), Stripe webhook secrets (whsec_) and Slack app tokens (xapp-) are not redacted | P3 |  | 2026-11-13 |
 | TSK-014 | Fix: Permission suggestions ignore exact-command deny and ask rules such as Bash(docker ps) | P4 |  | 2026-11-16 |
 | TSK-015 | Fix: Project filter misses the project name the report shows when it contains a dot | P4 |  | 2026-11-19 |
 | TSK-016 | Fix: Bare Google OAuth access tokens (ya29.) are not redacted | P3 |  | 2026-11-22 |
@@ -37,6 +36,7 @@ _No active tasks._
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-013 | Fix: Google OAuth client secrets (GOCSPX-), Stripe webhook secrets (whsec_) and Slack app tokens (xapp-) are not redacted | 2026-12-16 |
 | TSK-025 | Fix: ssh-keygen passphrases passed with -N or -P are not redacted | 2026-12-13 |
 | TSK-024 | Fix: AWS secret access keys set with 'aws configure set' are not redacted | 2026-12-10 |
 | TSK-022 | Fix: Passwords passed to mongosh/mongodump -p, ldapsearch/ldapmodify -w and smbclient -U user%pass are not redacted | 2026-12-07 |
@@ -46,4 +46,3 @@ _No active tasks._
 | TSK-011 | Fix: Azure storage account keys after 'AccountKey=' are only partly redacted | 2026-11-25 |
 | TSK-009 | Fix: IBAN bank account numbers are not redacted | 2026-11-22 |
 | TSK-008 | Fix: International phone numbers written with spaces are not redacted | 2026-11-19 |
-| TSK-007 | Fix: SendGrid API keys (SG.) are not redacted when they appear bare | 2026-11-16 |
