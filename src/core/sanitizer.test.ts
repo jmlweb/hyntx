@@ -855,6 +855,44 @@ describe('provider tokens and secret assignments', () => {
     },
   );
 
+  describe('Google OAuth, Stripe webhook and Slack app-level secrets', () => {
+    // Built at runtime so this file does not trip GitHub secret scanning.
+    const googleClientSecret = [
+      'GOCSPX',
+      'aB3_xY-9kL2mNp4Q' + 'r_7sTzW8vU6c',
+    ].join('-');
+    const stripeWebhookSecret = [
+      'whsec',
+      'aB3xY9kL2mNp4Q' + 'r7sTzW8vU6cD5e',
+    ].join('_');
+    const slackAppToken = [
+      'xapp',
+      '1',
+      'A0123456789',
+      '1234567890123',
+      'abcdef0123456789' + 'abcdef0123456789',
+    ].join('-');
+
+    it.each([
+      [googleClientSecret, '[REDACTED_GOOGLE_CLIENT_SECRET]', 'client'],
+      [stripeWebhookSecret, '[REDACTED_STRIPE_WEBHOOK_SECRET]', 'webhook'],
+      [slackAppToken, '[REDACTED_SLACK_TOKEN]', 'app'],
+    ])('redacts %s bare and after a label', (secret, marker, label) => {
+      const contexts = [
+        secret,
+        `${label} ${secret}`,
+        `${label}: ${secret} next`,
+        `"${secret}"`,
+      ];
+
+      for (const input of contexts) {
+        const { text } = sanitize(input);
+        expect(text).toContain(marker);
+        expect(text).not.toContain(secret.slice(7));
+      }
+    });
+  });
+
   describe('SendGrid API keys', () => {
     // Built at runtime so this file does not trip GitHub secret scanning.
     const sendGridKey = (keyId: string, secret: string): string =>
