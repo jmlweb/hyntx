@@ -21,11 +21,11 @@ completed: 2026-12-16
 
 ## Acceptance Criteria
 
-- [x] redactProviderTokens redacts bare GOCSPX- client secrets
-- [x] redactProviderTokens redacts bare whsec_ Stripe webhook secrets
-- [x] redactProviderTokens redacts bare xapp- Slack app-level tokens
-- [x] Tests in src/core/sanitizer.test.ts cover each prefix bare and after a space-separated label
-- [x] pnpm check && pnpm test && pnpm build pass
+- [x] redactProviderTokens redacts bare GOCSPX- client secrets — evidence: pnpm vitest run src/core/sanitizer.test.ts -t "Stripe webhook" → GOCSPX- case fails before fix, passes after (2026-12-16)
+- [x] redactProviderTokens redacts bare whsec_ Stripe webhook secrets — evidence: pnpm vitest run src/core/sanitizer.test.ts -t "Stripe webhook" → whsec_ case fails before fix, passes after (2026-12-16)
+- [x] redactProviderTokens redacts bare xapp- Slack app-level tokens — evidence: pnpm vitest run src/core/sanitizer.test.ts -t "Stripe webhook" → xapp- case fails before fix, passes after (2026-12-16)
+- [x] Tests in src/core/sanitizer.test.ts cover each prefix bare and after a space-separated label — evidence: sanitizer.test.ts new describe covers each prefix bare, after a space-separated label, after label: and quoted → 3 passed (2026-12-16)
+- [x] pnpm check && pnpm test && pnpm build pass — evidence: pnpm check && pnpm test && pnpm build → clean, 605/605 tests, build success (2026-12-16)
 
 ## Notes
 
