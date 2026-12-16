@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 15 |
+| Pending | 16 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 14 |
@@ -32,6 +32,7 @@ _No active tasks._
 | TSK-027 | Fix: A stored daily history point missing turns or toolCalls is never replaced, freezing that day in daily.json and Report.daily | P4 |  | 2026-12-10 |
 | TSK-028 | Fix: Bare Resend API keys (re_), Vercel Blob tokens (vercel_blob_rw_) and Supabase secret keys (sb_secret_) are not redacted | P3 |  | 2026-12-13 |
 | TSK-029 | Fix: OLLAMA_HOST without a port resolves to port 80, so the Ollama-documented OLLAMA_HOST=0.0.0.0 breaks --engine ollama | P3 |  | 2026-12-13 |
+| TSK-030 | Fix: An unreadable daily.json is replaced by the current run, losing stored history, while the report claims a .corrupt copy was kept | P4 |  | 2026-12-16 |
 
 ## Recently Completed
 
