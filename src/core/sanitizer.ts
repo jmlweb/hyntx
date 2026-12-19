@@ -78,7 +78,7 @@ function redactBearerTokens(text: string): string {
 
 /**
  * Redacts well-known provider tokens (GitHub, Slack, Google, Stripe, SendGrid,
- * JWT), Google OAuth client secrets, Stripe webhook signing secrets (base64
+ * JWT), Google OAuth client secrets and access tokens (ya29.), Stripe webhook signing secrets (base64
  * Svix-style ones included, hence + / and = padding) and
  * Slack and Discord webhook URLs. Anyone holding a webhook URL can post to the
  * channel, so the whole path after its fixed prefix is the credential.
@@ -97,6 +97,11 @@ function redactProviderTokens(text: string): string {
     .replace(/\bxox[abprs]-[A-Za-z0-9-]{10,}/g, '[REDACTED_SLACK_TOKEN]')
     .replace(/\bxapp-\d+-[A-Za-z0-9-]{10,}/g, '[REDACTED_SLACK_TOKEN]')
     .replace(/\bGOCSPX-[A-Za-z0-9_-]{20,}/g, '[REDACTED_GOOGLE_CLIENT_SECRET]')
+    .replace(
+      // Dot-separated segments: a trailing sentence period stays out of the match.
+      /\bya29\.(?=[A-Za-z0-9._-]{20})[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*/g,
+      '[REDACTED_GOOGLE_TOKEN]',
+    )
     .replace(
       /\bwhsec_[A-Za-z0-9+/]{24,}={0,2}/g,
       '[REDACTED_STRIPE_WEBHOOK_SECRET]',

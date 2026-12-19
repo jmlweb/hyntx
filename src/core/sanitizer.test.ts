@@ -938,6 +938,50 @@ describe('provider tokens and secret assignments', () => {
     });
   });
 
+  describe('Google OAuth access tokens', () => {
+    // Built at runtime so this file does not trip GitHub secret scanning.
+    const accessToken = [
+      'ya29',
+      'a0AfB_byC1x2Y3z4-QwErTyUiOp_AsDfGhJkL-' + 'ZxCvBnM1234567890abcdEFGH',
+    ].join('.');
+    const dottedAccessToken = [
+      'ya29',
+      'c',
+      'b0Aa_Xy-9kL2mNp4Qr7sTzW8vU6cD5e' + 'Fg-H_iJ3kL4mN5oP6qR',
+    ].join('.');
+
+    it.each([
+      ['a token with - and _', accessToken],
+      ['a token with extra . segments', dottedAccessToken],
+    ])('redacts %s bare, as one placeholder', (_label, token) => {
+      const { text, redacted } = sanitize(token);
+      expect(text).toBe('[REDACTED_GOOGLE_TOKEN]');
+      expect(redacted).toBeGreaterThan(0);
+    });
+
+    it('redacts gcloud output inside surrounding text and keeps the text', () => {
+      const { text } = sanitize(
+        `$ gcloud auth print-access-token\n${accessToken}\nnext line. ${dottedAccessToken}.`,
+      );
+      expect(text).toBe(
+        '$ gcloud auth print-access-token\n[REDACTED_GOOGLE_TOKEN]\nnext line. [REDACTED_GOOGLE_TOKEN].',
+      );
+    });
+
+    it.each([
+      `Bearer ${accessToken}`,
+      `Authorization: Bearer ${dottedAccessToken}`,
+    ])('still redacts the Bearer form fully: %s', (input) => {
+      const { text } = sanitize(input);
+      expect(text).toBe(input.replace(/ya29\.\S+/, '[REDACTED_TOKEN]'));
+      expect(text).not.toContain('ya29');
+    });
+
+    it('leaves a short ya29. string alone', () => {
+      expect(sanitize('see ya29.abc').text).toBe('see ya29.abc');
+    });
+  });
+
   describe('Azure Storage credentials', () => {
     // Built from parts so this file does not trip GitHub secret scanning.
     // This is the public Azurite development key, not a real credential.
