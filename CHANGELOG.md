@@ -1,3 +1,9 @@
+## [4.1.16](https://github.com/jmlweb/hyntx/compare/v4.1.15...v4.1.16) (2026-12-19)
+
+### Bug Fixes
+
+- **sanitizer:** redact bare Google OAuth access tokens (TSK-016) ([#127](https://github.com/jmlweb/hyntx/issues/127)) ([6ecb9fd](https://github.com/jmlweb/hyntx/commit/6ecb9fd702b741f2e19f9df7d944a3bb4bdc8d70))
+
 ## [4.1.15](https://github.com/jmlweb/hyntx/compare/v4.1.14...v4.1.15) (2026-12-16)
 
 ### Bug Fixes
