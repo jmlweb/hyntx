@@ -77,10 +77,10 @@ function redactBearerTokens(text: string): string {
 }
 
 /**
- * Redacts well-known provider tokens (GitHub, Slack, Google, Stripe, SendGrid,
- * JWT), Google OAuth client secrets and access tokens (ya29.), Stripe webhook signing secrets (base64
- * Svix-style ones included, hence + / and = padding) and
- * Slack and Discord webhook URLs. Anyone holding a webhook URL can post to the
+ * Redacts well-known provider tokens (GitHub, GitLab, Docker Hub, Slack,
+ * Google, Stripe, SendGrid, JWT), Google OAuth client secrets and access tokens
+ * (ya29.), Stripe webhook signing secrets (base64 Svix-style ones included,
+ * hence + / and = padding) and Slack and Discord webhook URLs. Anyone holding a webhook URL can post to the
  * channel, so the whole path after its fixed prefix is the credential.
  * Shell commands and error output shown in reports often carry these.
  *
@@ -93,7 +93,12 @@ function redactProviderTokens(text: string): string {
     .replace(/\bgithub_pat_[A-Za-z0-9_]{22,}\b/g, '[REDACTED_GITHUB_TOKEN]')
     .replace(/\bhf_[A-Za-z0-9]{30,}\b/g, '[REDACTED_HF_TOKEN]')
     .replace(/\bnpm_[A-Za-z0-9]{30,}\b/g, '[REDACTED_NPM_TOKEN]')
-    .replace(/\bglpat-[A-Za-z0-9_-]{20,}/g, '[REDACTED_GITLAB_TOKEN]')
+    .replace(/\bdckr_pat_[A-Za-z0-9_-]{20,}/g, '[REDACTED_DOCKER_TOKEN]')
+    .replace(
+      // Personal, runner, deploy, pipeline trigger, CI job and OAuth app tokens.
+      /\bgl(?:pat|rt|dt|ptt|cbt|oas)-[A-Za-z0-9_-]{20,}/g,
+      '[REDACTED_GITLAB_TOKEN]',
+    )
     .replace(/\bxox[abprs]-[A-Za-z0-9-]{10,}/g, '[REDACTED_SLACK_TOKEN]')
     .replace(/\bxapp-\d+-[A-Za-z0-9-]{10,}/g, '[REDACTED_SLACK_TOKEN]')
     .replace(/\bGOCSPX-[A-Za-z0-9_-]{20,}/g, '[REDACTED_GOOGLE_CLIENT_SECRET]')

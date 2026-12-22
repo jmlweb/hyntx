@@ -938,6 +938,47 @@ describe('provider tokens and secret assignments', () => {
     });
   });
 
+  describe('Docker Hub and GitLab tokens', () => {
+    // Built at runtime so this file does not trip GitHub secret scanning.
+    const dockerPrefix = ['dckr', 'pat', ''].join('_');
+    const gitLabToken = (kind: string, body: string): string =>
+      [kind, body].join('-');
+
+    it.each([
+      ['alphanumeric', `${dockerPrefix}2b3cXyZq9mN7Lk5Jh4Gf3Ds1Aa`],
+      ['with - and _', `${dockerPrefix}2b3c-Xy_Zq9mN7Lk5Jh4Gf3Ds1A`],
+      ['ending in -', `${dockerPrefix}2b3cXyZq9mN7Lk5Jh4Gf3Ds1Aa-`],
+    ])('redacts a bare Docker Hub token %s', (_label, token) => {
+      expect(sanitize(token).text).toBe('[REDACTED_DOCKER_TOKEN]');
+      expect(
+        sanitize(`echo ${token} | docker login -u me --password-stdin`).text,
+      ).toBe(
+        'echo [REDACTED_DOCKER_TOKEN] | docker login -u me --password-stdin',
+      );
+    });
+
+    it.each([
+      ['glpat', 'AbCdEfGhIj' + 'KlMnOpQrSt'],
+      ['glrt', 'AbCd-fGh_j' + 'KlMnOpQrSt'],
+      ['glrt', 't1_AbCdEfGhIj' + 'KlMnOpQrSt'],
+      ['gldt', 'AbCdEfGhIj' + 'KlMnOpQrSt'],
+      ['glptt', 'abcdef0123'.repeat(4)],
+      ['glcbt', '64_AbCdEfGhIj' + 'KlMnOpQrSt'],
+      ['gloas', 'abcdef01'.repeat(8)],
+    ])('redacts a bare GitLab %s- token (%s)', (kind, body) => {
+      const token = gitLabToken(kind, body);
+      expect(sanitize(token).text).toBe('[REDACTED_GITLAB_TOKEN]');
+      expect(sanitize(`token ${token}, next`).text).toBe(
+        'token [REDACTED_GITLAB_TOKEN], next',
+      );
+    });
+
+    it('keeps prefixes that carry no token', () => {
+      const text = `Tokens start with ${dockerPrefix} or gldt- or glrt-short`;
+      expect(sanitize(text).text).toBe(text);
+    });
+  });
+
   describe('Google OAuth access tokens', () => {
     // Built at runtime so this file does not trip GitHub secret scanning.
     const accessToken = [
