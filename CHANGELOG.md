@@ -1,3 +1,13 @@
+## [4.1.17](https://github.com/jmlweb/hyntx/compare/v4.1.16...v4.1.17) (2026-12-22)
+
+### Bug Fixes
+
+- **sanitizer:** redact Docker Hub and other GitLab tokens (TSK-017) ([#129](https://github.com/jmlweb/hyntx/issues/129)) ([e0d87e2](https://github.com/jmlweb/hyntx/commit/e0d87e239fc26c2c926b64d92e09a2823be9380d))
+
+### Chores
+
+- **backlog:** file and triage RPT-031 to RPT-033 (sanitizer gaps) ([#128](https://github.com/jmlweb/hyntx/issues/128)) ([96810ec](https://github.com/jmlweb/hyntx/commit/96810ec3f3d438d4593027495e379dcb0bc3bd61))
+
 ## [4.1.16](https://github.com/jmlweb/hyntx/compare/v4.1.15...v4.1.16) (2026-12-19)
 
 ### Bug Fixes
