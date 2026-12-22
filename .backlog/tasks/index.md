@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 14 |
+| Pending | 17 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 16 |
@@ -31,6 +31,9 @@ _No active tasks._
 | TSK-028 | Fix: Bare Resend API keys (re_), Vercel Blob tokens (vercel_blob_rw_) and Supabase secret keys (sb_secret_) are not redacted | P3 |  | 2026-12-13 |
 | TSK-029 | Fix: OLLAMA_HOST without a port resolves to port 80, so the Ollama-documented OLLAMA_HOST=0.0.0.0 breaks --engine ollama | P3 |  | 2026-12-13 |
 | TSK-030 | Fix: An unreadable daily.json is replaced by the current run, losing stored history, while the report claims a .corrupt copy was kept | P4 |  | 2026-12-16 |
+| TSK-031 | Fix: curl -u passwords leak when the flag is glued, clustered or follows a quoted & or ; | P3 |  | 2026-12-22 |
+| TSK-032 | Fix: Passwords assigned to names ending in PASS (DB_PASS=, SMTP_PASS:) are not redacted | P3 |  | 2026-12-22 |
+| TSK-033 | Fix: Authorization and Cookie headers written as quoted object keys are not redacted | P3 |  | 2026-12-22 |
 
 ## Recently Completed
 
