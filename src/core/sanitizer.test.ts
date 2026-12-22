@@ -973,6 +973,19 @@ describe('provider tokens and secret assignments', () => {
       );
     });
 
+    it('redacts every segment of a JWT-format GitLab CI job token', () => {
+      const jwt = [
+        'eyJhbGciOiJSUzI1NiJ9',
+        'eyJzdWIiOiJqb2JfMTIzNDU2In0',
+        'abcDEF123456-_ghiJKL',
+      ].join('.');
+      const token = gitLabToken('glcbt', jwt);
+      expect(sanitize(token).text).toBe('[REDACTED_GITLAB_TOKEN]');
+      expect(sanitize(`token ${token}, next`).text).toBe(
+        'token [REDACTED_GITLAB_TOKEN], next',
+      );
+    });
+
     it('keeps prefixes that carry no token', () => {
       const text = `Tokens start with ${dockerPrefix} or gldt- or glrt-short`;
       expect(sanitize(text).text).toBe(text);

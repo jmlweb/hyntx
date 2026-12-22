@@ -96,7 +96,8 @@ function redactProviderTokens(text: string): string {
     .replace(/\bdckr_pat_[A-Za-z0-9_-]{20,}/g, '[REDACTED_DOCKER_TOKEN]')
     .replace(
       // Personal, runner, deploy, pipeline trigger, CI job and OAuth app tokens.
-      /\bgl(?:pat|rt|dt|ptt|cbt|oas)-[A-Za-z0-9_-]{20,}/g,
+      // CI job tokens can be JWTs, so the dot-separated segments belong to them.
+      /\bgl(?:pat|rt|dt|ptt|cbt|oas)-[A-Za-z0-9_-]{20,}(?:\.[A-Za-z0-9_-]+)*/g,
       '[REDACTED_GITLAB_TOKEN]',
     )
     .replace(/\bxox[abprs]-[A-Za-z0-9-]{10,}/g, '[REDACTED_SLACK_TOKEN]')
