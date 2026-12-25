@@ -1,3 +1,14 @@
+## [4.1.18](https://github.com/jmlweb/hyntx/compare/v4.1.17...v4.1.18) (2026-12-25)
+
+### Bug Fixes
+
+- **sanitizer:** redact Databricks and Square tokens (TSK-019) ([#132](https://github.com/jmlweb/hyntx/issues/132)) ([8a84cf5](https://github.com/jmlweb/hyntx/commit/8a84cf5c3ba5933bdea3aafc4e67a4b2fa122ab4))
+
+### Chores
+
+- **backlog:** file and triage RPT-034 to RPT-036 ([#131](https://github.com/jmlweb/hyntx/issues/131)) ([538d74d](https://github.com/jmlweb/hyntx/commit/538d74dbdadf037908c05475bfa81143b9d920a6))
+- **deps:** upgrade development dependencies ([#130](https://github.com/jmlweb/hyntx/issues/130)) ([331fbb2](https://github.com/jmlweb/hyntx/commit/331fbb292925a64cc1aaa73c9111be799784ac52))
+
 ## [4.1.17](https://github.com/jmlweb/hyntx/compare/v4.1.16...v4.1.17) (2026-12-22)
 
 ### Bug Fixes
