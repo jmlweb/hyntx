@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 16 |
+| Pending | 19 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 17 |
@@ -33,6 +33,9 @@ _No active tasks._
 | TSK-031 | Fix: curl -u passwords leak when the flag is glued, clustered or follows a quoted & or ; | P3 |  | 2026-12-22 |
 | TSK-032 | Fix: Passwords assigned to names ending in PASS (DB_PASS=, SMTP_PASS:) are not redacted | P3 |  | 2026-12-22 |
 | TSK-033 | Fix: Authorization and Cookie headers written as quoted object keys are not redacted | P3 |  | 2026-12-22 |
+| TSK-034 | Fix: Sessions that cross midnight are counted twice in daily.json when the period starts on the second day | P3 |  | 2026-12-25 |
+| TSK-035 | Fix: Rework episodes for two files with the same basename share one id, so one verdict dismisses both insights | P3 |  | 2026-12-25 |
+| TSK-036 | Fix: hyntx crashes with an unhandled EPIPE stack trace when the reader of its output closes the pipe early | P4 |  | 2026-12-25 |
 
 ## Recently Completed
 
