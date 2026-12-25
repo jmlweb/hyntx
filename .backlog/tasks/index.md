@@ -4,10 +4,10 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 16 |
+| Pending | 15 |
 | Active | 0 |
 | Blocked | 0 |
-| Complete | 17 |
+| Complete | 18 |
 
 ## Active Tasks
 
@@ -22,7 +22,6 @@ _No active tasks._
 | TSK-010 | Fix: Huge --days values report 'No sessions found' (exit 2) instead of a usage error | P4 |  | 2026-11-07 |
 | TSK-014 | Fix: Permission suggestions ignore exact-command deny and ask rules such as Bash(docker ps) | P4 |  | 2026-11-16 |
 | TSK-015 | Fix: Project filter misses the project name the report shows when it contains a dot | P4 |  | 2026-11-19 |
-| TSK-019 | Fix: Databricks personal access tokens (dapi...) and Square access tokens (sq0atp-) are not redacted | P3 |  | 2026-11-25 |
 | TSK-020 | Fix: Engine failure notes bypass sanitizeReport and leak OLLAMA_HOST credentials into the Report | P3 |  | 2026-11-28 |
 | TSK-023 | Fix: Atlassian API tokens (ATATT3...) are only partly redacted, leaving long token fragments in the Report | P3 |  | 2026-12-04 |
 | TSK-026 | Fix: New Relic user API keys (NRAK-) and HubSpot private app tokens (pat-na1-) are not redacted | P3 |  | 2026-12-07 |
@@ -38,6 +37,7 @@ _No active tasks._
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-019 | Fix: Databricks personal access tokens (dapi...) and Square access tokens (sq0atp-) are not redacted | 2026-12-25 |
 | TSK-017 | Fix: Docker Hub access tokens (dckr_pat_) and GitLab tokens other than glpat- are not redacted | 2026-12-22 |
 | TSK-016 | Fix: Bare Google OAuth access tokens (ya29.) are not redacted | 2026-12-19 |
 | TSK-013 | Fix: Google OAuth client secrets (GOCSPX-), Stripe webhook secrets (whsec_) and Slack app tokens (xapp-) are not redacted | 2026-12-16 |
@@ -47,4 +47,3 @@ _No active tasks._
 | TSK-021 | Fix: Passwords passed as openssl pass:, --passphrase, -storepass and archive -P arguments are not redacted | 2026-12-04 |
 | TSK-012 | Fix: Bearer tokens containing + / = or ~ are only partly redacted | 2026-12-01 |
 | TSK-018 | Fix: age encryption secret keys (AGE-SECRET-KEY-1...) are not redacted | 2026-11-28 |
-| TSK-011 | Fix: Azure storage account keys after 'AccountKey=' are only partly redacted | 2026-11-25 |

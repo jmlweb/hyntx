@@ -992,6 +992,44 @@ describe('provider tokens and secret assignments', () => {
     });
   });
 
+  describe('Databricks and Square tokens', () => {
+    // Built at runtime so this file does not trip GitHub secret scanning.
+    const hexBody = '1a2b3c4d5e6f7a8b'.repeat(2);
+    const databricksToken = ['da', 'pi', hexBody].join('');
+    const squarePrefix = ['sq0', 'atp-'].join('');
+
+    it.each([
+      ['without a suffix', databricksToken],
+      ['with a -<n> suffix', `${databricksToken}-2`],
+      ['with a longer -<n> suffix', `${databricksToken}-13`],
+    ])('redacts a bare Databricks token %s', (_label, token) => {
+      expect(sanitize(token).text).toBe('[REDACTED_DATABRICKS_TOKEN]');
+      expect(sanitize(`use ${token} for the workspace.`).text).toBe(
+        'use [REDACTED_DATABRICKS_TOKEN] for the workspace.',
+      );
+    });
+
+    it.each([
+      ['alphanumeric', `${squarePrefix}1a2B3c4D5e6F7g8H9i0J1k`],
+      ['with - and _', `${squarePrefix}1a2B-c4D5e6F_g8H9i0J1k`],
+      ['ending in -', `${squarePrefix}1a2B3c4D5e6F7g8H9i0J1-`],
+    ])('redacts a bare Square token %s', (_label, token) => {
+      expect(sanitize(token).text).toBe('[REDACTED_SQUARE_TOKEN]');
+      expect(sanitize(`Square token is ${token}, next`).text).toBe(
+        'Square token is [REDACTED_SQUARE_TOKEN], next',
+      );
+    });
+
+    it.each([
+      ['another word glued to hex', `use blob${hexBody} here`],
+      ['a word that only ends in dapi', `use my${databricksToken} here`],
+      ['dapi with a short hex tail', 'use dapi1a2b3c4d here'],
+      ['prefixes that carry no token', `dapi and ${squarePrefix} or sq0atp-id`],
+    ])('keeps %s', (_label, text) => {
+      expect(sanitize(text).text).toBe(text);
+    });
+  });
+
   describe('Google OAuth access tokens', () => {
     // Built at runtime so this file does not trip GitHub secret scanning.
     const accessToken = [
