@@ -8,6 +8,7 @@ import {
   type InterpretOptions,
   type Report,
 } from '../types/index.js';
+import { excerpt } from '../utils/text.js';
 import {
   buildUserPrompt,
   EngineOutputError,
@@ -35,6 +36,15 @@ export function resolveOllamaHost(value: string | undefined): string {
   }
   const withScheme = /^https?:\/\//.test(raw) ? raw : `http://${raw}`;
   return withScheme.replace(/\/+$/, '').replace('//0.0.0.0', '//localhost');
+}
+
+/**
+ * The host as shown to the user, without its userinfo. Cuts at the last "@"
+ * instead of parsing the URL: a password with an unescaped "/" or "#" makes
+ * the URL invalid, and it must not be shown then either.
+ */
+export function displayOllamaHost(host: string): string {
+  return host.replace(/^(https?:\/\/).*@/s, '$1');
 }
 
 export async function interpretWithOllama(
@@ -79,13 +89,19 @@ export async function interpretWithOllama(
     if (options.signal?.aborted) {
       throw new EngineOutputError('interpretation was cancelled');
     }
+    const shownHost = displayOllamaHost(host);
+    // fetch repeats the full URL when it rejects it.
+    const reason =
+      error instanceof Error
+        ? error.message.replaceAll(host, shownHost)
+        : 'network error';
     throw new EngineUnavailableError(
-      `Ollama is not reachable at ${host} (${error instanceof Error ? error.message : 'network error'}). Start it with \`ollama serve\`, set OLLAMA_HOST, use --engine claude, or pass --no-llm.`,
+      `Ollama is not reachable at ${shownHost} (${reason}). Start it with \`ollama serve\`, set OLLAMA_HOST, use --engine claude, or pass --no-llm.`,
     );
   }
 
   if (!response.ok) {
-    const body = (await response.text().catch(() => '')).slice(0, 200);
+    const body = excerpt(await response.text().catch(() => ''));
     if (response.status === 404) {
       throw new EngineUnavailableError(
         `Ollama model "${model}" is not installed. Run \`ollama pull ${model}\`, pick another with --model, or pass --no-llm.`,

@@ -15,6 +15,7 @@ import {
   type InterpretOptions,
   type Report,
 } from '../types/index.js';
+import { excerpt } from '../utils/text.js';
 import {
   buildUserPrompt,
   CLAUDE_BUDGET,
@@ -107,7 +108,7 @@ function describeFailure(result: ProcessResult): never {
       'the claude CLI is not logged in. Run `claude` once to log in, use --engine ollama, or pass --no-llm.',
     );
   }
-  const reason = (result.stderr.trim() || result.stdout.trim()).slice(0, 200);
+  const reason = excerpt(result.stderr.trim() || result.stdout.trim());
   throw new EngineOutputError(
     `claude exited with code ${String(result.code)}${reason ? `: ${reason}` : ''}`,
   );
@@ -133,7 +134,7 @@ function extractPayload(stdout: string): unknown {
       );
     }
     throw new EngineOutputError(
-      `claude reported an error: ${message.slice(0, 200)}`,
+      `claude reported an error: ${excerpt(message)}`,
     );
   }
   const structured = record['structured_output'];
