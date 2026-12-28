@@ -284,7 +284,7 @@ export function computeAggregate(
     permissionModes,
     planMode: {
       sessionsUsing: sessions.filter((s) => s.planModeUsed).length,
-      typedPrompts: permissionModes['plan'] ?? 0,
+      typedPrompts: permissionModes.plan ?? 0,
     },
     slashCommands: Object.entries(slashCounts)
       .map(([name, count]) => ({ name, count }))

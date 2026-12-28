@@ -261,7 +261,7 @@ describe('renderHtml', () => {
   });
 
   it('writes samples when HYNTX_HTML_SAMPLE_DIR is set', () => {
-    const dir = process.env['HYNTX_HTML_SAMPLE_DIR'];
+    const dir = process.env.HYNTX_HTML_SAMPLE_DIR;
     if (!dir) {
       return;
     }

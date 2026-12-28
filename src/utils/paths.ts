@@ -12,12 +12,12 @@ const HOME = homedir();
  * Override with HYNTX_CLAUDE_PROJECTS_DIR (tests, custom installs).
  */
 export const CLAUDE_PROJECTS_DIR =
-  process.env['HYNTX_CLAUDE_PROJECTS_DIR'] ?? join(HOME, '.claude', 'projects');
+  process.env.HYNTX_CLAUDE_PROJECTS_DIR ?? join(HOME, '.claude', 'projects');
 
 /**
  * Hyntx state directory. Override with HYNTX_HOME.
  */
-export const HYNTX_HOME = process.env['HYNTX_HOME'] ?? join(HOME, '.hyntx');
+export const HYNTX_HOME = process.env.HYNTX_HOME ?? join(HOME, '.hyntx');
 
 /**
  * Compact daily metrics history that outlives Claude Code's log retention.

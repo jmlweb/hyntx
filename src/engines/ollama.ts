@@ -56,7 +56,7 @@ export async function interpretWithOllama(
   if (evidence.episodes.length === 0 && evidence.insights.length === 0) {
     return null;
   }
-  const host = resolveOllamaHost(process.env['OLLAMA_HOST']);
+  const host = resolveOllamaHost(process.env.OLLAMA_HOST);
   const model = options.model ?? DEFAULT_OLLAMA_MODEL;
   const timeout = AbortSignal.timeout(OLLAMA_TIMEOUT_MS);
   const signal = options.signal

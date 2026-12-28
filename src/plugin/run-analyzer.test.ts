@@ -108,10 +108,10 @@ describe('digest', () => {
       },
       'checkout',
     );
-    expect(digest['futureField']).toBe('kept');
-    expect(digest['insightReviews']).toHaveLength(1);
+    expect(digest.futureField).toBe('kept');
+    expect(digest.insightReviews).toHaveLength(1);
     expect(JSON.stringify(digest)).not.toContain('reportFile');
-    expect(digest['metrics']).toEqual({ overall: {} });
+    expect(digest.metrics).toEqual({ overall: {} });
   });
 });
 

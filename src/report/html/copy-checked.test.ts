@@ -128,7 +128,7 @@ describe('copy checked', () => {
       c2: '- rule two',
       c3: '{"permissions":{}}',
     });
-    const [first, second, third] = [inputs['c1'], inputs['c2'], inputs['c3']];
+    const [first, second, third] = [inputs.c1, inputs.c2, inputs.c3];
     if (!first || !second || !third) {
       throw new Error('inputs exist');
     }
@@ -146,7 +146,7 @@ describe('copy checked', () => {
 
   it('stays disabled and copies nothing while nothing is checked', async () => {
     const { inputs, button, copied, dispatch } = runScript({ c1: '- rule' });
-    const only = inputs['c1'];
+    const only = inputs.c1;
     if (!only) {
       throw new Error('input exists');
     }

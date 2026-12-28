@@ -354,7 +354,7 @@ export function validateAnswer(raw: unknown, evidence: Evidence): ParsedAnswer {
   if (!isRecord(raw)) {
     throw new EngineOutputError('the model did not return a JSON object');
   }
-  const summary = asText(raw['summary'], 700);
+  const summary = asText(raw.summary, 700);
   if (!summary || summary.length < 20) {
     throw new EngineOutputError(
       'the model returned no usable summary (empty or placeholder text)',
@@ -369,14 +369,14 @@ export function validateAnswer(raw: unknown, evidence: Evidence): ParsedAnswer {
 
   const seen = new Set<string>();
   const episodeVerdicts = (
-    Array.isArray(raw['verdicts']) ? raw['verdicts'] : []
+    Array.isArray(raw.verdicts) ? raw.verdicts : []
   ).flatMap((item): ParsedAnswer['episodeVerdicts'] => {
     if (!isRecord(item)) {
       return [];
     }
-    const id = typeof item['id'] === 'string' ? item['id'] : '';
-    const verdict = item['verdict'];
-    const note = asText(item['reason'], 200);
+    const id = typeof item.id === 'string' ? item.id : '';
+    const verdict = item.verdict;
+    const note = asText(item.reason, 200);
     const circular = note !== null && CIRCULAR_REASON.test(note);
     if (
       !episodeIds.has(id) ||
@@ -389,7 +389,7 @@ export function validateAnswer(raw: unknown, evidence: Evidence): ParsedAnswer {
       return [];
     }
     seen.add(id);
-    const cause = asCause(item['cause'], verdict, episodeTypes.get(id));
+    const cause = asCause(item.cause, verdict, episodeTypes.get(id));
     return [
       {
         episodeId: id,
@@ -401,15 +401,15 @@ export function validateAnswer(raw: unknown, evidence: Evidence): ParsedAnswer {
   });
 
   const recommendations = (
-    Array.isArray(raw['recommendations']) ? raw['recommendations'] : []
+    Array.isArray(raw.recommendations) ? raw.recommendations : []
   )
     .flatMap((item): ParsedAnswer['recommendations'] => {
       if (!isRecord(item)) {
         return [];
       }
-      const title = asText(item['title'], 100);
-      const body = asText(item['body'], 500);
-      const basedOn = (Array.isArray(item['basedOn']) ? item['basedOn'] : [])
+      const title = asText(item.title, 100);
+      const body = asText(item.body, 500);
+      const basedOn = (Array.isArray(item.basedOn) ? item.basedOn : [])
         .filter(
           (id): id is string => typeof id === 'string' && knownIds.has(id),
         )

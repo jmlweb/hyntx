@@ -32,7 +32,7 @@ export function describeDataDestination(
       'Use --no-llm to keep everything local, or --engine ollama to use a local model.'
     );
   }
-  const host = resolveOllamaHost(env['OLLAMA_HOST']);
+  const host = resolveOllamaHost(env.OLLAMA_HOST);
   const shownHost = displayOllamaHost(host);
   return isLocalHost(host)
     ? `hyntx: sending sanitized excerpts to Ollama at ${shownHost} (this machine). Use --no-llm to skip.`

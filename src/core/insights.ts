@@ -471,7 +471,7 @@ function denialInsights({ episodes }: InsightInput): readonly Insight[] {
           detailString(e, 'command') ?? e.prompt,
           [
             reason || null,
-            e.context.detail['triggerVisible'] === false
+            e.context.detail.triggerVisible === false
               ? 'the part of the command that triggered this is not visible in the log'
               : null,
           ]
@@ -598,10 +598,10 @@ function reworkInsights({ episodes }: InsightInput): readonly Insight[] {
     .slice(0, 3)
     .map((episode) => {
       const file = detailString(episode, 'file') ?? 'a file';
-      const planUsed = episode.context.detail['planModeUsed'] === true;
-      const turns = Number(episode.context.detail['turns'] ?? 1);
+      const planUsed = episode.context.detail.planModeUsed === true;
+      const turns = Number(episode.context.detail.turns ?? 1);
       const interleaved = Number(
-        episode.context.detail['interleavedFailures'] ?? 0,
+        episode.context.detail.interleavedFailures ?? 0,
       );
       return buildInsight({
         id: `rework:${episode.sessionId.slice(0, 8)}:${file}`.replace(
@@ -653,14 +653,14 @@ function contextPressureInsight({ episodes }: InsightInput): Insight | null {
     return null;
   }
   const compactions = list.reduce(
-    (n, e) => n + Number(e.context.detail['compactions'] ?? 0),
+    (n, e) => n + Number(e.context.detail.compactions ?? 0),
     0,
   );
   const longestMessages = Math.max(
-    ...list.map((e) => Number(e.context.detail['assistantMessages'] ?? 0)),
+    ...list.map((e) => Number(e.context.detail.assistantMessages ?? 0)),
   );
   const longest = Math.max(
-    ...list.map((e) => Number(e.context.detail['turns'] ?? 0)),
+    ...list.map((e) => Number(e.context.detail.turns ?? 0)),
   );
   return buildInsight({
     id: 'context-pressure',
@@ -674,7 +674,7 @@ function contextPressureInsight({ episodes }: InsightInput): Insight | null {
         toExample(
           e,
           e.summary,
-          e.context.detail['title'] ? String(e.context.detail['title']) : null,
+          e.context.detail.title ? String(e.context.detail.title) : null,
         ),
       ),
       Math.max(compactions, list.length),
@@ -845,8 +845,8 @@ function repeatedInstructionInsights({
     .slice(0, 3)
     .map((episode) => {
       const prompt = episode.prompt ?? '';
-      const projects = Number(episode.context.detail['projects'] ?? 1);
-      const sessions = Number(episode.context.detail['sessions'] ?? 1);
+      const projects = Number(episode.context.detail.projects ?? 1);
+      const sessions = Number(episode.context.detail.sessions ?? 1);
       const action = repeatedInstructionAction(
         episode,
         detailString(episode, 'fullPrompt'),
@@ -919,13 +919,13 @@ function readonlyCommandInsight({
         toExample(
           e,
           detailString(e, 'example'),
-          `${plural(e.count, 'run')} in ${plural(Number(e.context.detail['sessions'] ?? 1), 'session')}`,
+          `${plural(e.count, 'run')} in ${plural(Number(e.context.detail.sessions ?? 1), 'session')}`,
         ),
       ),
       runs,
       null,
       distinct(
-        list.flatMap((e) => Number(e.context.detail['sessions'] ?? 1)),
+        list.flatMap((e) => Number(e.context.detail.sessions ?? 1)),
       ).reduce((a, b) => Math.max(a, b), 1),
     ),
     action: {
@@ -943,7 +943,7 @@ function modelSwitchInsight({ episodes }: InsightInput): Insight | null {
   const list = episodes.filter((e) => e.type === EpisodeType.MODEL_SWITCH);
   const switches = list.reduce((n, e) => n + e.count, 0);
   const cacheWrite = list.reduce(
-    (n, e) => n + Number(e.context.detail['cacheWriteTokens'] ?? 0),
+    (n, e) => n + Number(e.context.detail.cacheWriteTokens ?? 0),
     0,
   );
   if (switches < 3 || cacheWrite < 500_000) {

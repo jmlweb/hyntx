@@ -11,8 +11,8 @@ afterEach(() => {
 
 describe('interpretReport', () => {
   it('keeps the deterministic report and adds a fixable note when the engine is unavailable', async () => {
-    const original = process.env['OLLAMA_HOST'];
-    process.env['OLLAMA_HOST'] = '127.0.0.1:1';
+    const original = process.env.OLLAMA_HOST;
+    process.env.OLLAMA_HOST = '127.0.0.1:1';
     try {
       const report = fixtureReport();
       const result = await interpretReport(report, {
@@ -28,9 +28,9 @@ describe('interpretReport', () => {
       expect(added[0]).toContain('--no-llm');
     } finally {
       if (original === undefined) {
-        delete process.env['OLLAMA_HOST'];
+        delete process.env.OLLAMA_HOST;
       } else {
-        process.env['OLLAMA_HOST'] = original;
+        process.env.OLLAMA_HOST = original;
       }
     }
   });

@@ -45,20 +45,20 @@ importers:
         specifier: ^0.2.3
         version: 0.2.3(oxfmt@0.85.0)
       '@jmlweb/oxlint-config-node':
-        specifier: ^0.1.4
-        version: 0.1.4(eslint-plugin-n@18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(oxlint-tsgolint@7.1.2000)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
+        specifier: ^0.2.0
+        version: 0.2.0(eslint-plugin-n@18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(oxlint-tsgolint@7.1.2000)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
       '@jmlweb/tsconfig-base':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.1.0
+        version: 3.1.0
       '@jmlweb/tsconfig-node':
         specifier: ^3.0.0
-        version: 3.0.0(@jmlweb/tsconfig-base@3.0.0)(typescript@6.0.3)
+        version: 3.0.0(@jmlweb/tsconfig-base@3.1.0)(typescript@6.0.3)
       '@jmlweb/tsdown-config-base':
         specifier: ^0.2.4
         version: 0.2.4(tsdown@0.23.13(typescript@6.0.3))
       '@jmlweb/vitest-config':
-        specifier: ^3.0.4
-        version: 3.0.4(vitest@5.1.2)
+        specifier: ^4.0.0
+        version: 4.0.0(vitest@5.1.2)
       '@semantic-release/changelog':
         specifier: ^7.0.0
         version: 7.0.0(semantic-release@25.0.9(typescript@6.0.3))
@@ -473,8 +473,8 @@ packages:
     peerDependencies:
       oxfmt: '>=0.72.0'
 
-  '@jmlweb/oxlint-config-base@0.2.0':
-    resolution: {integrity: sha512-n7jOqoMq1y991EVf15KsBAabel+VpqDAbgoNXCKH20/SksvE9u71EXnv8+B02yGDkoNxWZJ4T/zfQaXcYsKBdg==}
+  '@jmlweb/oxlint-config-base@0.3.0':
+    resolution: {integrity: sha512-mHYf5yMkHFEG6KEnoDSPymerYKVTgIx5qcJgZTM6PdLR50l6+cqShI5TxAFTKTCmHx6zeYxwEv5PNkVgkDFZkw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       oxlint: '>=1.87.0'
@@ -483,8 +483,8 @@ packages:
       oxlint-tsgolint:
         optional: true
 
-  '@jmlweb/oxlint-config-node@0.1.4':
-    resolution: {integrity: sha512-zBuFOk7ehwlFYSAUml6uHVmY+3/FK6alYPfl6y0owYo57viizkKHCuwHsknc/dNxskWQf/6krE7yfpMyCngPeg==}
+  '@jmlweb/oxlint-config-node@0.2.0':
+    resolution: {integrity: sha512-4EiYaRRlYvY6fjFxBWZw041TXcJrvdkC0umRDSKIRaKn7QlGXeMraRgkUgeK80mx9ax9mofTTSvLC2XkpIPH/w==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       eslint-plugin-n: ^17.0.0 || ^18.0.0
@@ -494,8 +494,8 @@ packages:
       oxlint-tsgolint:
         optional: true
 
-  '@jmlweb/tsconfig-base@3.0.0':
-    resolution: {integrity: sha512-Dh2kctApsNEHpU6HNznNz89jqdG104Svy+pwv/hNnnF/EnxA88fdH3h6gBpaUU4Mq6N8R0PmVTLNVtkL1zsmHw==}
+  '@jmlweb/tsconfig-base@3.1.0':
+    resolution: {integrity: sha512-Y/7j92WRauVodx/ZBHES5hIf0E3luKZBaUUWA8cqsjvPcAep5lMtGs6oRk2F9nE4CwmaYNMvvFYF88s7G+jeuQ==}
     engines: {node: '>=22.12.0'}
 
   '@jmlweb/tsconfig-node@3.0.0':
@@ -511,8 +511,8 @@ packages:
     peerDependencies:
       tsdown: ~0.23.0
 
-  '@jmlweb/vitest-config@3.0.4':
-    resolution: {integrity: sha512-JkS92qx94fN48zqiwwdLQciy3Sdsg2oVSVpo+zkUpYE0SbZk5XHMtV+nOaiU75WyC0uNfTIElOEy7niSoln4eg==}
+  '@jmlweb/vitest-config@4.0.0':
+    resolution: {integrity: sha512-LXkoBLFL5QHAh8wGRbo2A9IzP6c0hphxjv7bSZeisFI4ej1Fs1afwVIQK1OVrPA7ICW8dQLE/l5+sXIbJcyqXA==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       vitest: '>=1.0.0'
@@ -3359,32 +3359,32 @@ snapshots:
     dependencies:
       oxfmt: 0.85.0
 
-  '@jmlweb/oxlint-config-base@0.2.0(oxlint-tsgolint@7.1.2000)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))':
+  '@jmlweb/oxlint-config-base@0.3.0(oxlint-tsgolint@7.1.2000)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))':
     dependencies:
       oxlint: 1.100.0(oxlint-tsgolint@7.1.2000)
     optionalDependencies:
       oxlint-tsgolint: 7.1.2000
 
-  '@jmlweb/oxlint-config-node@0.1.4(eslint-plugin-n@18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(oxlint-tsgolint@7.1.2000)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))':
+  '@jmlweb/oxlint-config-node@0.2.0(eslint-plugin-n@18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(oxlint-tsgolint@7.1.2000)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))':
     dependencies:
-      '@jmlweb/oxlint-config-base': 0.2.0(oxlint-tsgolint@7.1.2000)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
+      '@jmlweb/oxlint-config-base': 0.3.0(oxlint-tsgolint@7.1.2000)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
       eslint-plugin-n: 18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       oxlint: 1.100.0(oxlint-tsgolint@7.1.2000)
     optionalDependencies:
       oxlint-tsgolint: 7.1.2000
 
-  '@jmlweb/tsconfig-base@3.0.0': {}
+  '@jmlweb/tsconfig-base@3.1.0': {}
 
-  '@jmlweb/tsconfig-node@3.0.0(@jmlweb/tsconfig-base@3.0.0)(typescript@6.0.3)':
+  '@jmlweb/tsconfig-node@3.0.0(@jmlweb/tsconfig-base@3.1.0)(typescript@6.0.3)':
     dependencies:
-      '@jmlweb/tsconfig-base': 3.0.0
+      '@jmlweb/tsconfig-base': 3.1.0
       typescript: 6.0.3
 
   '@jmlweb/tsdown-config-base@0.2.4(tsdown@0.23.13(typescript@6.0.3))':
     dependencies:
       tsdown: 0.23.13(typescript@6.0.3)
 
-  '@jmlweb/vitest-config@3.0.4(vitest@5.1.2)':
+  '@jmlweb/vitest-config@4.0.0(vitest@5.1.2)':
     dependencies:
       vitest: 5.1.2(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(vite@8.3.8(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 

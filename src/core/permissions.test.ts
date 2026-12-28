@@ -54,8 +54,8 @@ describe('loadAllowedRules', () => {
       home,
     );
     expect(rules.user).toEqual(['Bash(ls *)']);
-    expect(rules.byProject['app']).toEqual(['Bash(git diff *)']);
-    expect(rules.byProject['gone']).toEqual([]);
+    expect(rules.byProject.app).toEqual(['Bash(git diff *)']);
+    expect(rules.byProject.gone).toEqual([]);
   });
 
   it('also reads deny and ask rules, kept apart from allow rules', async () => {
@@ -77,7 +77,7 @@ describe('loadAllowedRules', () => {
     const rules = await loadAllowedRules({ app: project }, home);
     expect(rules.user).toEqual(['Bash(ls *)']);
     expect(rules.restricted?.user).toEqual(['Bash(gh pr merge *)']);
-    expect(rules.restricted?.byProject['app']).toEqual(['Bash(gh pr view *)']);
+    expect(rules.restricted?.byProject.app).toEqual(['Bash(gh pr view *)']);
     expect(isRestricted('gh pr view', ['app'], rules)).toBe(true);
     expect(isRestricted('gh pr view', ['other'], rules)).toBe(false);
     expect(isRestricted('gh pr list', ['app'], rules)).toBe(false);

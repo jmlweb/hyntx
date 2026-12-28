@@ -125,9 +125,9 @@ function extractPayload(stdout: string): unknown {
     throw new EngineOutputError('claude returned an unexpected envelope');
   }
   const record = envelope as Record<string, unknown>;
-  if (record['is_error'] === true) {
+  if (record.is_error === true) {
     const message =
-      typeof record['result'] === 'string' ? record['result'] : 'unknown error';
+      typeof record.result === 'string' ? record.result : 'unknown error';
     if (NOT_LOGGED_IN.test(message)) {
       throw new EngineUnavailableError(
         'the claude CLI is not logged in. Run `claude` once to log in, use --engine ollama, or pass --no-llm.',
@@ -137,12 +137,12 @@ function extractPayload(stdout: string): unknown {
       `claude reported an error: ${excerpt(message)}`,
     );
   }
-  const structured = record['structured_output'];
+  const structured = record.structured_output;
   if (typeof structured === 'object' && structured !== null) {
     return structured;
   }
-  if (typeof record['result'] === 'string') {
-    return parseJsonObject(record['result']);
+  if (typeof record.result === 'string') {
+    return parseJsonObject(record.result);
   }
   throw new EngineOutputError('claude returned no result');
 }

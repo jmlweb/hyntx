@@ -28,11 +28,11 @@ function isDailyPoint(value: unknown): value is DailyPoint {
   }
   const point = value as Record<string, unknown>;
   return (
-    typeof point['date'] === 'string' &&
-    /^\d{4}-\d{2}-\d{2}$/.test(point['date']) &&
-    typeof point['sessions'] === 'number' &&
-    typeof point['tokens'] === 'object' &&
-    point['tokens'] !== null
+    typeof point.date === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(point.date) &&
+    typeof point.sessions === 'number' &&
+    typeof point.tokens === 'object' &&
+    point.tokens !== null
   );
 }
 

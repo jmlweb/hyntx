@@ -50,8 +50,8 @@ describe('detectInterruptions', () => {
       confidence: 0.95,
       prompt: 'refactor the whole module',
     });
-    expect(episode?.context.detail['followUp']).toBe('only touch utils please');
-    expect(episode?.context.detail['duringToolUse']).toBe(true);
+    expect(episode?.context.detail.followUp).toBe('only touch utils please');
+    expect(episode?.context.detail.duringToolUse).toBe(true);
     expect(episode?.context.assistantExcerpt).toBe('Starting with the parser');
   });
 });
@@ -183,8 +183,8 @@ describe('tool error detectors', () => {
     const episodes = detectToolErrorLoops(session);
     expect(episodes).toHaveLength(1);
     expect(episodes[0]).toMatchObject({ count: 3 });
-    expect(episodes[0]?.context.detail['kind']).toBe('consecutive');
-    expect(episodes[0]?.context.detail['firstError']).toBe('boom happened');
+    expect(episodes[0]?.context.detail.kind).toBe('consecutive');
+    expect(episodes[0]?.context.detail.firstError).toBe('boom happened');
   });
 
   it('detects the same signature failing repeatedly with successes in between', () => {
@@ -200,8 +200,8 @@ describe('tool error detectors', () => {
       }),
     ]);
     const [episode] = detectToolErrorLoops(session);
-    expect(episode?.context.detail['kind']).toBe('repeated');
-    expect(episode?.context.detail['signature']).toBe('docker compose');
+    expect(episode?.context.detail.kind).toBe('repeated');
+    expect(episode?.context.detail.signature).toBe('docker compose');
     expect(episode?.count).toBe(3);
   });
 
@@ -262,12 +262,12 @@ describe('detectDenials', () => {
     ]);
     const episodes = detectDenials(session);
     expect(episodes).toHaveLength(2);
-    const user = episodes.find((e) => e.context.detail['denial'] === 'user');
+    const user = episodes.find((e) => e.context.detail.denial === 'user');
     expect(user).toMatchObject({ count: 2, confidence: 0.9 });
     const classifier = episodes.find(
-      (e) => e.context.detail['denial'] === 'classifier',
+      (e) => e.context.detail.denial === 'classifier',
     );
-    expect(classifier?.context.detail['reason']).toBe('DNS Changes');
+    expect(classifier?.context.detail.reason).toBe('DNS Changes');
   });
 });
 
@@ -374,7 +374,7 @@ describe('detectRepeatedInstructions', () => {
       type: EpisodeType.REPEATED_INSTRUCTION,
       count: 3,
     });
-    expect(episodes[0]?.context.detail['sessions']).toBe(3);
+    expect(episodes[0]?.context.detail.sessions).toBe(3);
     expect(episodes[0]?.related.length).toBeGreaterThan(0);
   });
 
@@ -624,7 +624,7 @@ describe('detectModelSwitches', () => {
     const episodes = detectModelSwitches(session);
     expect(episodes).toHaveLength(1);
     expect(episodes[0]).toMatchObject({ count: 1 });
-    expect(episodes[0]?.context.detail['cacheWriteTokens']).toBe(120_000);
+    expect(episodes[0]?.context.detail.cacheWriteTokens).toBe(120_000);
   });
 });
 
@@ -667,8 +667,8 @@ describe('commandWindow', () => {
       }),
     ]);
     const detail = detectDenials(session)[0]?.context.detail;
-    expect(String(detail?.['command'])).toContain('rm -f /var/www');
-    expect(detail?.['triggerVisible']).toBe(true);
+    expect(String(detail?.command)).toContain('rm -f /var/www');
+    expect(detail?.triggerVisible).toBe(true);
   });
 });
 

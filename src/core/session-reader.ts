@@ -139,10 +139,10 @@ function parseUsage(value: unknown): TokenUsage {
     return EMPTY_TOKENS;
   }
   return {
-    input: num(value['input_tokens']),
-    output: num(value['output_tokens']),
-    cacheRead: num(value['cache_read_input_tokens']),
-    cacheCreation: num(value['cache_creation_input_tokens']),
+    input: num(value.input_tokens),
+    output: num(value.output_tokens),
+    cacheRead: num(value.cache_read_input_tokens),
+    cacheCreation: num(value.cache_creation_input_tokens),
   };
 }
 
@@ -225,8 +225,8 @@ function blockText(block: unknown): string {
   if (typeof block === 'string') {
     return block;
   }
-  if (isRecord(block) && block['type'] === 'text') {
-    return str(block['text']) ?? '';
+  if (isRecord(block) && block.type === 'text') {
+    return str(block.text) ?? '';
   }
   return '';
 }
@@ -251,20 +251,20 @@ export function extractUserText(content: unknown): string {
  * interruption marker, or a wrapped slash command.
  */
 export function classifyUserRecord(record: JsonRecord): UserClassification {
-  const message = isRecord(record['message']) ? record['message'] : {};
-  const content = message['content'];
+  const message = isRecord(record.message) ? record.message : {};
+  const content = message.content;
 
   const results = contentBlocks(content).flatMap((block): ToolResultBlock[] => {
-    if (!isRecord(block) || block['type'] !== 'tool_result') {
+    if (!isRecord(block) || block.type !== 'tool_result') {
       return [];
     }
-    const toolUseId = str(block['tool_use_id']);
+    const toolUseId = str(block.tool_use_id);
     return toolUseId
       ? [
           {
             toolUseId,
-            isError: block['is_error'] === true,
-            text: toolResultText(block['content']),
+            isError: block.is_error === true,
+            text: toolResultText(block.content),
           },
         ]
       : [];
@@ -273,7 +273,7 @@ export function classifyUserRecord(record: JsonRecord): UserClassification {
     return { kind: 'tool-results', results };
   }
 
-  if (record['isCompactSummary'] === true) {
+  if (record.isCompactSummary === true) {
     return { kind: 'compact-summary' };
   }
 
@@ -305,19 +305,19 @@ export function classifyUserRecord(record: JsonRecord): UserClassification {
     };
   }
 
-  if (record['isMeta'] === true) {
+  if (record.isMeta === true) {
     return { kind: 'injected' };
   }
   if (INJECTED_PREFIXES.some((prefix) => text.startsWith(prefix))) {
     return { kind: 'injected' };
   }
 
-  const origin = record['origin'];
-  if (isRecord(origin) && str(origin['kind']) && origin['kind'] !== 'human') {
+  const origin = record.origin;
+  if (isRecord(origin) && str(origin.kind) && origin.kind !== 'human') {
     return { kind: 'injected' };
   }
 
-  const promptSource = str(record['promptSource']);
+  const promptSource = str(record.promptSource);
   return {
     kind: 'prompt',
     text: truncate(text, MAX_PROMPT_CHARS),
@@ -327,7 +327,7 @@ export function classifyUserRecord(record: JsonRecord): UserClassification {
         : promptSource === 'typed'
           ? PromptSource.TYPED
           : PromptSource.UNKNOWN,
-    permissionMode: str(record['permissionMode']),
+    permissionMode: str(record.permissionMode),
   };
 }
 
@@ -495,16 +495,16 @@ function summarizeToolInput(
   }
   const command =
     name === 'Bash'
-      ? truncate(str(input['command']) ?? '', MAX_COMMAND_CHARS)
+      ? truncate(str(input.command) ?? '', MAX_COMMAND_CHARS)
       : '';
   const target =
-    str(input['file_path']) ??
-    str(input['notebook_path']) ??
-    str(input['path']) ??
-    str(input['url']) ??
-    str(input['subagent_type']) ??
-    str(input['skill']) ??
-    str(input['pattern']) ??
+    str(input.file_path) ??
+    str(input.notebook_path) ??
+    str(input.path) ??
+    str(input.url) ??
+    str(input.subagent_type) ??
+    str(input.skill) ??
+    str(input.pattern) ??
     null;
   return { target, command: command === '' ? null : command };
 }
@@ -519,18 +519,18 @@ function parseAssistantContent(content: unknown): {
     if (!isRecord(block)) {
       continue;
     }
-    if (block['type'] === 'tool_use') {
-      const id = str(block['id']);
-      const name = str(block['name']);
+    if (block.type === 'tool_use') {
+      const id = str(block.id);
+      const name = str(block.name);
       if (id && name) {
         toolUses.push({
           id,
           name,
-          ...summarizeToolInput(name, block['input']),
+          ...summarizeToolInput(name, block.input),
         });
       }
-    } else if (block['type'] === 'text') {
-      const value = str(block['text']);
+    } else if (block.type === 'text') {
+      const value = str(block.text);
       if (value && value.trim() !== '') {
         text = value;
       }
@@ -562,9 +562,7 @@ function getAccumulator(
   record: JsonRecord,
 ): SessionAccumulator {
   const id =
-    str(record['sessionId']) ??
-    str(record['session_id']) ??
-    ctx.fallbackSessionId;
+    str(record.sessionId) ?? str(record.session_id) ?? ctx.fallbackSessionId;
   const existing = ctx.state.sessions.get(id);
   if (existing) {
     return existing;
@@ -575,18 +573,18 @@ function getAccumulator(
 }
 
 function absorbMetadata(acc: SessionAccumulator, record: JsonRecord): void {
-  acc.cwd ??= str(record['cwd']);
-  acc.entrypoint ??= str(record['entrypoint']);
-  const branch = str(record['gitBranch']);
+  acc.cwd ??= str(record.cwd);
+  acc.entrypoint ??= str(record.entrypoint);
+  const branch = str(record.gitBranch);
   if (branch && branch !== 'HEAD') {
     acc.gitBranch ??= branch;
   }
-  const version = str(record['version']);
+  const version = str(record.version);
   if (version) {
     acc.versions.add(version);
   }
-  const agentId = str(record['agentId']);
-  if (agentId && record['isSidechain'] === true) {
+  const agentId = str(record.agentId);
+  if (agentId && record.isSidechain === true) {
     acc.agentIds.add(agentId);
   }
 }
@@ -597,8 +595,8 @@ function ingestAssistant(
   ctx: IngestContext,
   ts: string,
 ): void {
-  const message = isRecord(record['message']) ? record['message'] : {};
-  const msgId = str(message['id']) ?? str(record['uuid']);
+  const message = isRecord(record.message) ? record.message : {};
+  const msgId = str(message.id) ?? str(record.uuid);
   if (!msgId) {
     return;
   }
@@ -609,9 +607,9 @@ function ingestAssistant(
   }
   ctx.state.messageOwner.set(msgId, acc.id);
 
-  const usage = parseUsage(message['usage']);
-  const { toolUses, text } = parseAssistantContent(message['content']);
-  const model = str(message['model']);
+  const usage = parseUsage(message.usage);
+  const { toolUses, text } = parseAssistantContent(message.content);
+  const model = str(message.model);
   const existingIndex = acc.assistantById.get(msgId);
 
   // The same assistant message is written once per content block, each time
@@ -643,8 +641,8 @@ function ingestAssistant(
     usage,
     toolUses,
     text,
-    sidechain: record['isSidechain'] === true || ctx.isSubagentFile,
-    isApiError: record['isApiErrorMessage'] === true || model === '<synthetic>',
+    sidechain: record.isSidechain === true || ctx.isSubagentFile,
+    isApiError: record.isApiErrorMessage === true || model === '<synthetic>',
   });
 }
 
@@ -654,7 +652,7 @@ function ingestUser(
   ctx: IngestContext,
   ts: string,
 ): void {
-  const uuid = str(record['uuid']);
+  const uuid = str(record.uuid);
   if (uuid) {
     if (ctx.state.seenUuids.has(uuid)) {
       ctx.state.duplicateRecords++;
@@ -664,9 +662,9 @@ function ingestUser(
   }
 
   const classified = classifyUserRecord(record);
-  const sidechain = record['isSidechain'] === true || ctx.isSubagentFile;
+  const sidechain = record.isSidechain === true || ctx.isSubagentFile;
   const seq = ctx.state.seq++;
-  const promptId = str(record['promptId']);
+  const promptId = str(record.promptId);
 
   switch (classified.kind) {
     case 'tool-results':
@@ -720,7 +718,7 @@ function ingestUser(
         promptId,
         name: classified.name,
         args: truncate(classified.args, MAX_PROMPT_CHARS),
-        permissionMode: str(record['permissionMode']),
+        permissionMode: str(record.permissionMode),
         local: false,
       };
       acc.lastCommand = event;
@@ -758,7 +756,7 @@ function ingestRecord(
   acc.sourceFiles.add(ctx.filePath);
   absorbMetadata(acc, record);
   if (ctx.state.sessions.get(acc.id) === acc) {
-    const version = str(record['version']);
+    const version = str(record.version);
     if (version) {
       ctx.state.versions.add(version);
     }
@@ -766,13 +764,13 @@ function ingestRecord(
 
   switch (type) {
     case 'ai-title':
-      acc.title = str(record['aiTitle']) ?? acc.title;
+      acc.title = str(record.aiTitle) ?? acc.title;
       return;
     case 'summary':
-      acc.title ??= str(record['summary']);
+      acc.title ??= str(record.summary);
       return;
     case 'permission-mode': {
-      const mode = str(record['permissionMode']);
+      const mode = str(record.permissionMode);
       if (mode) {
         acc.permissionModesSeen.add(mode);
       }
@@ -782,7 +780,7 @@ function ingestRecord(
       break;
   }
 
-  const ts = str(record['timestamp']);
+  const ts = str(record.timestamp);
   if (!isWithinPeriod(ts, ctx)) {
     return;
   }
@@ -791,16 +789,16 @@ function ingestRecord(
     ingestAssistant(acc, record, ctx, ts);
   } else if (type === 'user') {
     ingestUser(acc, record, ctx, ts);
-  } else if (type === 'system' && record['subtype'] === 'compact_boundary') {
-    const metadata = isRecord(record['compactMetadata'])
-      ? record['compactMetadata']
+  } else if (type === 'system' && record.subtype === 'compact_boundary') {
+    const metadata = isRecord(record.compactMetadata)
+      ? record.compactMetadata
       : {};
     acc.events.push({
       kind: 'compaction',
       seq: ctx.state.seq++,
       ts,
-      trigger: str(metadata['trigger']),
-      preTokens: num(metadata['preTokens']) || null,
+      trigger: str(metadata.trigger),
+      preTokens: num(metadata.preTokens) || null,
     });
   }
 }
@@ -826,7 +824,7 @@ async function readFileInto(ctx: IngestContext): Promise<void> {
       continue;
     }
     ctx.state.recordsRead++;
-    const type = str(parsed['type']);
+    const type = str(parsed.type);
     if (!type) {
       ctx.state.recordsSkipped++;
       continue;

@@ -70,7 +70,7 @@ The Claude Code log format changes between versions and is not a public contract
 
 ```typescript
 // ✅ Read every field defensively; count and skip what is unknown
-if (typeof record['type'] !== 'string') {
+if (typeof record.type !== 'string') {
   stats.recordsSkipped += 1;
   return;
 }
