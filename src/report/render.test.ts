@@ -61,6 +61,7 @@ describe('renderTerminal', () => {
       output.indexOf('Metrics'),
     );
 
+    // oxlint-disable-next-line eslint/no-control-regex -- asserts that no escape sequence is printed
     expect(output).not.toMatch(/\u001b\[/);
   });
 

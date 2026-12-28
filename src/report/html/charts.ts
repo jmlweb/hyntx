@@ -129,7 +129,7 @@ export function renderTimeChart(input: TimeChartInput): string {
   const yAt = (value: number): number =>
     PAD.top + PLOT_H * (1 - safeNumber(value) / max);
 
-  let marks = '';
+  let marks: string;
   if (kind === 'bars') {
     const barWidth = Math.max(1, Math.min(18, (PLOT_W / span) * 0.78));
     marks = dates

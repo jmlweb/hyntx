@@ -3,11 +3,10 @@
  * 0 success, 1 general error, 2 no logs/sessions found.
  */
 
+import chalk from 'chalk';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-
-import chalk from 'chalk';
 import ora from 'ora';
 
 import {

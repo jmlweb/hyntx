@@ -1,5 +1,4 @@
 import { chmod } from 'node:fs/promises';
-
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { DenialKind, PromptSource, TurnKind } from '../types/index.js';

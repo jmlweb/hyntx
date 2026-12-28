@@ -1,4 +1,4 @@
-/* eslint-disable no-param-reassign --
+/* oxlint-disable eslint/no-param-reassign --
  * Streaming ingestion deliberately mutates per-session accumulators: copying
  * them per record would be quadratic on large logs. */
 

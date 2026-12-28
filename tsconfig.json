@@ -1,9 +1,9 @@
 {
-  "extends": "@jmlweb/tsconfig-base",
+  "extends": "@jmlweb/tsconfig-node",
   "compilerOptions": {
+    "rootDir": "src",
     "outDir": "dist",
-    "lib": ["ES2022"],
-    "types": ["node"],
+    "declarationMap": false,
     "exactOptionalPropertyTypes": false
   },
   "include": ["src/**/*"],

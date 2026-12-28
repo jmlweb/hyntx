@@ -434,7 +434,7 @@ Is it a breaking change?
 | `perf:`            | PATCH        | `perf(reader): stream large logs`      |
 | `refactor:`        | PATCH        | `refactor(engines): simplify fallback` |
 | `docs:`            | PATCH        | `docs: update README installation`     |
-| `style:`           | PATCH        | `style: format code with prettier`     |
+| `style:`           | PATCH        | `style: format code with oxfmt`        |
 | `test:`            | PATCH        | `test: add coverage for sanitizer`     |
 | `chore:`           | PATCH        | `chore: update dependencies`           |
 | `BREAKING CHANGE:` | MAJOR        | `feat!: remove deprecated API`         |
@@ -1052,9 +1052,9 @@ src/
 *.config.*
 tsconfig.json
 vitest.config.ts
-eslint.config.js
-prettier.config.js
-tsup.config.ts
+oxlint.config.ts
+oxfmt.config.ts
+tsdown.config.ts
 
 # Documentation (keep README.md and LICENSE)
 docs/
@@ -1125,16 +1125,7 @@ pnpm size
 
 ### Tree-Shaking
 
-Current `tsup.config.ts` already enables:
-
-```typescript
-{
-  treeshake: true,  // ✅ Enabled
-  splitting: false, // ✅ Single bundle (CLI doesn't need code splitting)
-}
-```
-
-**No changes needed** - tree-shaking is already optimized.
+tsdown tree-shakes by default, so `tsdown.config.ts` needs no option for it. Code shared by the CLI and library entries goes to one chunk instead of being duplicated.
 
 ### Dependency Audit
 
@@ -1164,12 +1155,10 @@ Current dependencies are minimal:
 
 **Current Status**: ✅ Already configured
 
-The `tsup.config.ts` includes:
+The `tsdown.config.ts` includes:
 
 ```typescript
-banner: {
-  js: '#!/usr/bin/env node',
-}
+shebang: 'cli',
 ```
 
 This adds the shebang to `dist/cli.js` automatically.

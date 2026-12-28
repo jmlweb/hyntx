@@ -13,9 +13,9 @@ src/
 tsconfig.json
 vitest.config.ts
 vitest.config.e2e.ts
-eslint.config.js
-prettier.config.js
-tsup.config.ts
+oxlint.config.ts
+oxfmt.config.ts
+tsdown.config.ts
 commitlint.config.js
 
 # Documentation (npm auto-includes README.md and LICENSE)

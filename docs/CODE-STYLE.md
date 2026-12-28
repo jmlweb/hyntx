@@ -1,6 +1,6 @@
 # Code Style Guide
 
-The rules that are enforced or expected in `src/`. [AGENTS.md](../AGENTS.md) has the short version; ESLint and Prettier enforce most of the mechanical parts.
+The rules that are enforced or expected in `src/`. [AGENTS.md](../AGENTS.md) has the short version; Oxlint and Oxfmt enforce most of the mechanical parts.
 
 ## Functional approach
 
@@ -77,7 +77,7 @@ Thresholds are named, exported constants so tests and docs can refer to them.
 
 - Named exports only. No default exports.
 - ESM: relative imports include the `.js` extension.
-- Import order is enforced by `eslint-plugin-simple-import-sort`: Node built-ins, packages, then relative imports.
+- Import order is enforced by Oxfmt (`sortImports`): Node built-ins and packages together, then relative imports, with `import type` statements first in each group.
 - Tests sit next to the code: `friction.ts` and `friction.test.ts`.
 
 ## Error handling

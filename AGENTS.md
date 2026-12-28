@@ -36,11 +36,10 @@
 ### Module Organization
 
 ```typescript
-// ✅ Go through the engine entry point, not a concrete engine
-import { interpretReport } from './engines/index.js';
-
 // ✅ ESM requires .js extension
 import { readSessions } from './core/session-reader.js';
+// ✅ Go through the engine entry point, not a concrete engine
+import { interpretReport } from './engines/index.js';
 
 // ✅ Named exports only (no default exports)
 export function buildReport(options: BuildReportOptions): Report;

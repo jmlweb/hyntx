@@ -19,26 +19,26 @@ node dist/cli.js --days 30 --no-llm
 
 ## Scripts
 
-| Script               | Purpose                                 |
-| -------------------- | --------------------------------------- |
-| `pnpm dev`           | Build in watch mode                     |
-| `pnpm build`         | Production build with tsup into `dist/` |
-| `pnpm start`         | Run `dist/cli.js`                       |
-| `pnpm typecheck`     | `tsc --noEmit`                          |
-| `pnpm lint`          | ESLint on `src/`                        |
-| `pnpm format`        | Prettier, write                         |
-| `pnpm format:check`  | Prettier, check                         |
-| `pnpm check`         | typecheck + lint + format check         |
-| `pnpm test`          | Vitest                                  |
-| `pnpm test:coverage` | Vitest with coverage                    |
+| Script               | Purpose                                   |
+| -------------------- | ----------------------------------------- |
+| `pnpm dev`           | Build in watch mode                       |
+| `pnpm build`         | Production build with tsdown into `dist/` |
+| `pnpm start`         | Run `dist/cli.js`                         |
+| `pnpm typecheck`     | `tsc --noEmit`                            |
+| `pnpm lint`          | Oxlint, type-aware                        |
+| `pnpm format`        | Oxfmt, write                              |
+| `pnpm format:check`  | Oxfmt, check                              |
+| `pnpm check`         | typecheck + lint + format check           |
+| `pnpm test`          | Vitest                                    |
+| `pnpm test:coverage` | Vitest with coverage                      |
 
 Before committing: `pnpm check && pnpm test && pnpm build`.
 
 ## Tooling
 
-- **TypeScript**: strict, ESM, `tsconfig.json` extends `@jmlweb/tsconfig-base`. Imports need the `.js` extension.
-- **Build**: tsup (`tsup.config.ts`), two entries: `src/cli.ts` (the `hyntx` binary, with shebang) and `src/index.ts` (the library). `chalk` and `ora` are the only runtime dependencies and stay external.
-- **Lint and format**: ESLint (`@jmlweb/eslint-config-base`) on `src/`, Prettier everywhere else too, including Markdown and the plugin files.
+- **TypeScript**: strict, ESM, `tsconfig.json` extends `@jmlweb/tsconfig-node`. Imports need the `.js` extension.
+- **Build**: tsdown (`tsdown.config.ts`), two entries: `src/cli.ts` (the `hyntx` binary, with shebang) and `src/index.ts` (the library). `chalk` and `ora` are the only runtime dependencies and stay external. Code shared by the two entries goes to a hashed chunk in `dist/`.
+- **Lint and format**: Oxlint (`@jmlweb/oxlint-config-node`, type-aware) on all JavaScript and TypeScript, Oxfmt (`@jmlweb/oxfmt-config-base`) on everything, including Markdown and the plugin files.
 - **Tests**: Vitest, colocated `*.test.ts`. See [TESTING.md](TESTING.md).
 - **Commits**: Conventional Commits, enforced by commitlint through Husky; lint-staged formats staged files.
 - **Releases**: semantic-release on `main`. See [RELEASE.md](RELEASE.md).

@@ -1,5 +1,4 @@
 import { runInNewContext } from 'node:vm';
-
 import { describe, expect, it } from 'vitest';
 
 import { renderHtml } from '../html.js';

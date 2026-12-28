@@ -156,36 +156,34 @@ function redactSecretAssignments(text: string): string {
   // Words that follow "password:" in prose or type annotations, not secrets.
   const notAValue =
     '(?!\\$|\\[REDACTED|(?:string|number|boolean|str|int|any|null|none|true|false|undefined|required|optional|hash|hashed|field|input|here|is|was|for|to|and|or|the|a|an)\\b)';
-  return (
-    text
-      // Quoted values may hold spaces ("two words"); the quotes stay.
-      .replace(
-        new RegExp(
-          `\\b((?:${passwordName}|${otherName})["']?\\s*[=:]\\s*)(["'])(?!\\$|\\[REDACTED)[^"'\\n]{4,200}\\2`,
-          'gi',
-        ),
-        '$1$2[REDACTED_SECRET]$2',
-      )
-      .replace(
-        new RegExp(
-          `\\b(${passwordName}["']?\\s*[=:]\\s*["']?)${notAValue}[^\\s"'&,;)]{3,}`,
-          'gi',
-        ),
-        '$1[REDACTED_SECRET]',
-      )
-      .replace(
-        new RegExp(
-          `\\b(${otherName}["']?\\s*[=:]\\s*["']?)${notAValue}[^\\s"'&,;)]{8,}`,
-          'gi',
-        ),
-        '$1[REDACTED_SECRET]',
-      )
-      // Azure SAS signature: "sig" is too short a word to be a name above.
-      .replace(
-        /([?&]sig=)(?!\$|\[REDACTED)[^\s&#"',;)]+/gi,
-        '$1[REDACTED_SECRET]',
-      )
-  );
+  return text
+    // Quoted values may hold spaces ("two words"); the quotes stay.
+    .replace(
+      new RegExp(
+        `\\b((?:${passwordName}|${otherName})["']?\\s*[=:]\\s*)(["'])(?!\\$|\\[REDACTED)[^"'\\n]{4,200}\\2`,
+        'gi',
+      ),
+      '$1$2[REDACTED_SECRET]$2',
+    )
+    .replace(
+      new RegExp(
+        `\\b(${passwordName}["']?\\s*[=:]\\s*["']?)${notAValue}[^\\s"'&,;)]{3,}`,
+        'gi',
+      ),
+      '$1[REDACTED_SECRET]',
+    )
+    .replace(
+      new RegExp(
+        `\\b(${otherName}["']?\\s*[=:]\\s*["']?)${notAValue}[^\\s"'&,;)]{8,}`,
+        'gi',
+      ),
+      '$1[REDACTED_SECRET]',
+    )
+    // Azure SAS signature: "sig" is too short a word to be a name above.
+    .replace(
+      /([?&]sig=)(?!\$|\[REDACTED)[^\s&#"',;)]+/gi,
+      '$1[REDACTED_SECRET]',
+    );
 }
 
 const SHELL_ARGUMENT = /"[^"\n]*"|'[^'\n]*'|[^\s"']+/g;
