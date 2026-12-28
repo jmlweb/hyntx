@@ -29,14 +29,15 @@ const ENGINES: Readonly<Record<InterpretationEngine, EngineFn>> = {
   [InterpretationEngine.OLLAMA]: interpretWithOllama,
 };
 
+/** Notes can quote engine output, so the result is sanitized like any report. */
 function withNote(report: Report, note: string): Report {
-  return {
+  return sanitizeReport({
     ...report,
     dataQuality: {
       ...report.dataQuality,
       notes: [...report.dataQuality.notes, note],
     },
-  };
+  });
 }
 
 export async function interpretReport(

@@ -26,6 +26,18 @@ describe('describeDataDestination', () => {
     expect(message).toContain('will leave it');
   });
 
+  it.each(['127.0.0.1:11434', 'gpu-box.example.com:11434'])(
+    'never prints OLLAMA_HOST credentials for %s',
+    (host) => {
+      const message = describeDataDestination(InterpretationEngine.OLLAMA, {
+        OLLAMA_HOST: `http://admin:hunter2secret@${host}`,
+      });
+      expect(message).toContain(`http://${host}`);
+      expect(message).not.toContain('hunter2secret');
+      expect(message).not.toContain('admin');
+    },
+  );
+
   it('recognises loopback hosts', () => {
     expect(isLocalHost('http://127.0.0.1:11434')).toBe(true);
     expect(isLocalHost('http://[::1]:11434')).toBe(true);

@@ -4,7 +4,7 @@
  */
 
 import { InterpretationEngine } from '../types/index.js';
-import { resolveOllamaHost } from './ollama.js';
+import { displayOllamaHost, resolveOllamaHost } from './ollama.js';
 
 const LOCAL_HOSTS: ReadonlySet<string> = new Set([
   'localhost',
@@ -33,7 +33,8 @@ export function describeDataDestination(
     );
   }
   const host = resolveOllamaHost(env['OLLAMA_HOST']);
+  const shownHost = displayOllamaHost(host);
   return isLocalHost(host)
-    ? `hyntx: sending sanitized excerpts to Ollama at ${host} (this machine). Use --no-llm to skip.`
-    : `hyntx: OLLAMA_HOST points to ${host}, which is not this machine: sanitized excerpts (prompts, assistant text, error messages and file names from flagged episodes) will leave it. Use --no-llm to skip.`;
+    ? `hyntx: sending sanitized excerpts to Ollama at ${shownHost} (this machine). Use --no-llm to skip.`
+    : `hyntx: OLLAMA_HOST points to ${shownHost}, which is not this machine: sanitized excerpts (prompts, assistant text, error messages and file names from flagged episodes) will leave it. Use --no-llm to skip.`;
 }

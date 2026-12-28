@@ -116,6 +116,24 @@ describe('interpretWithClaude', () => {
     ).rejects.toThrow(/not logged in/);
   });
 
+  it('redacts a secret in the error output before cutting it short', async () => {
+    const token = `ghp_${'a1B2'.repeat(9)}`;
+    const output = `${'- '.repeat(90)}${token}`;
+    const crashed: RunProcess = vi
+      .fn()
+      .mockResolvedValue({ stdout: '', stderr: output, code: 1 });
+    await expect(
+      interpretWithClaude(fixtureReport(), options, crashed),
+    ).rejects.toThrow(/^(?!.*ghp_).*exited with code 1/);
+    await expect(
+      interpretWithClaude(
+        fixtureReport(),
+        options,
+        ok(envelope({ is_error: true, result: output })),
+      ),
+    ).rejects.toThrow(/^(?!.*ghp_).*reported an error/);
+  });
+
   it('turns a caller abort and a timeout into clear errors', async () => {
     const controller = new AbortController();
     const hang: RunProcess = (_c, _a, _i, signal) =>
