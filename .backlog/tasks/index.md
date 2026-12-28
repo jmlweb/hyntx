@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 20 |
+| Pending | 21 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 19 |
@@ -37,6 +37,7 @@ _No active tasks._
 | TSK-037 | Fix: Compactions inside a subagent are counted as main-session context pressure | P3 |  | 2026-12-28 |
 | TSK-038 | Fix: Model-switch detection mixes in subagent models and cache writes, so it misses real switches and inflates others | P3 |  | 2026-12-28 |
 | TSK-039 | Fix: Projects outside home with the same folder name are merged, and one project's deny rules are ignored | P4 |  | 2026-12-28 |
+| TSK-040 | Split the large core files to clear the 9 size and complexity lint warnings | P3 | refactor, lint, core | 2026-12-28 |
 
 ## Recently Completed
 

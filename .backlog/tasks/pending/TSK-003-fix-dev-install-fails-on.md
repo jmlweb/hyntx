@@ -28,3 +28,5 @@ With `engine-strict=true` in `.npmrc`, dev dependencies such as tsup (`^22.18.0 
 ## Progress Log
 
 - [2026-10-30] Created
+- [2026-12-28] docs/DEVELOPMENT.md now states the contributor minimum: 22.22.2 in the 22 line, 24.15 in the 24 line, or 26 and up (fe026a7). It comes from @semantic-release/git and tsdown, which replaced tsup and needs ^22.18.0 || ^24.11.0 || >=26.0.0.
+- [2026-12-28] Left: .nvmrc still says only 22, pnpm install --frozen-lockfile has not been tried on 22.22.2, and the engines.node runtime minimum (>=22.0.0) has not been verified. No criterion ticked.
