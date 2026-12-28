@@ -13,12 +13,14 @@ class FakeElement {
   textContent = '';
   disabled = false;
   checked = false;
+  readonly selectors: readonly string[];
   readonly attributes = new Map<string, string>();
 
   constructor(
-    readonly selectors: readonly string[],
+    selectors: readonly string[],
     attributes: Readonly<Record<string, string>> = {},
   ) {
+    this.selectors = selectors;
     Object.entries(attributes).forEach(([k, v]) => this.attributes.set(k, v));
   }
 

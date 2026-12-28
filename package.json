@@ -47,7 +47,7 @@
     "@jmlweb/commitlint-config": "^4.1.1",
     "@jmlweb/eslint-config-base": "^3.0.5",
     "@jmlweb/prettier-config-base": "^2.0.2",
-    "@jmlweb/tsconfig-base": "^2.0.1",
+    "@jmlweb/tsconfig-base": "^3.0.0",
     "@jmlweb/tsup-config-base": "^2.0.5",
     "@jmlweb/vitest-config": "^3.0.4",
     "@semantic-release/changelog": "^7.0.0",

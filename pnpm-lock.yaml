@@ -51,8 +51,8 @@ importers:
         specifier: ^2.0.2
         version: 2.0.2(prettier@3.10.3)
       '@jmlweb/tsconfig-base':
-        specifier: ^2.0.1
-        version: 2.0.1
+        specifier: ^3.0.0
+        version: 3.0.0
       '@jmlweb/tsup-config-base':
         specifier: ^2.0.5
         version: 2.0.5(tsup@9.0.0(jiti@2.7.0)(postcss@8.5.32)(typescript@6.0.3)(yaml@2.9.1))
@@ -504,8 +504,8 @@ packages:
     peerDependencies:
       prettier: ^3.0.0
 
-  '@jmlweb/tsconfig-base@2.0.1':
-    resolution: {integrity: sha512-IPPZFXK+aoK8yxCgD2MX8oxwXVJNIvfQcmRigVLad4mF3xe032q/5/iC7GLQtoKDFDGtw7gkl+qMYJGdes91Ig==}
+  '@jmlweb/tsconfig-base@3.0.0':
+    resolution: {integrity: sha512-Dh2kctApsNEHpU6HNznNz89jqdG104Svy+pwv/hNnnF/EnxA88fdH3h6gBpaUU4Mq6N8R0PmVTLNVtkL1zsmHw==}
     engines: {node: '>=22.12.0'}
 
   '@jmlweb/tsup-config-base@2.0.5':
@@ -3142,7 +3142,7 @@ snapshots:
     dependencies:
       prettier: 3.10.3
 
-  '@jmlweb/tsconfig-base@2.0.1': {}
+  '@jmlweb/tsconfig-base@3.0.0': {}
 
   '@jmlweb/tsup-config-base@2.0.5(tsup@9.0.0(jiti@2.7.0)(postcss@8.5.32)(typescript@6.0.3)(yaml@2.9.1))':
     dependencies:
