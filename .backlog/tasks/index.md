@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 18 |
+| Pending | 21 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 18 |
@@ -35,6 +35,9 @@ _No active tasks._
 | TSK-034 | Fix: Sessions that cross midnight are counted twice in daily.json when the period starts on the second day | P3 |  | 2026-12-25 |
 | TSK-035 | Fix: Rework episodes for two files with the same basename share one id, so one verdict dismisses both insights | P3 |  | 2026-12-25 |
 | TSK-036 | Fix: hyntx crashes with an unhandled EPIPE stack trace when the reader of its output closes the pipe early | P4 |  | 2026-12-25 |
+| TSK-037 | Fix: Compactions inside a subagent are counted as main-session context pressure | P3 |  | 2026-12-28 |
+| TSK-038 | Fix: Model-switch detection mixes in subagent models and cache writes, so it misses real switches and inflates others | P3 |  | 2026-12-28 |
+| TSK-039 | Fix: Projects outside home with the same folder name are merged, and one project's deny rules are ignored | P4 |  | 2026-12-28 |
 
 ## Recently Completed
 
