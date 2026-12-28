@@ -1,3 +1,13 @@
+## [4.1.19](https://github.com/jmlweb/hyntx/compare/v4.1.18...v4.1.19) (2026-12-28)
+
+### Bug Fixes
+
+- **engines:** sanitize failure notes and hide OLLAMA_HOST userinfo (TSK-020) ([#134](https://github.com/jmlweb/hyntx/issues/134)) ([5669a6d](https://github.com/jmlweb/hyntx/commit/5669a6d7c4604c4d93fa18ecba7d0e03de295577))
+
+### Chores
+
+- **backlog:** file and triage RPT-037 to RPT-039 ([#133](https://github.com/jmlweb/hyntx/issues/133)) ([f35eaa4](https://github.com/jmlweb/hyntx/commit/f35eaa47b9a82e18a8dfc344e42b77c299698dfe))
+
 ## [4.1.18](https://github.com/jmlweb/hyntx/compare/v4.1.17...v4.1.18) (2026-12-25)
 
 ### Bug Fixes
