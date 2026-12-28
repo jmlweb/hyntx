@@ -5,7 +5,11 @@
 
 import chalk, { Chalk, type ChalkInstance } from 'chalk';
 
-import { type Insight, type Report } from '../types/index.js';
+import {
+  type Insight,
+  type Interpretation,
+  type Report,
+} from '../types/index.js';
 import { plural } from '../utils/text.js';
 import {
   describeCoverage,
@@ -27,6 +31,32 @@ export type TerminalOptions = {
 };
 
 const DEFAULT_MAX_INSIGHTS = 5;
+
+function renderInterpretation(
+  interpretation: Interpretation,
+  c: ChalkInstance,
+): string[] {
+  const { recommendations } = interpretation;
+  return [
+    c.bold('Interpretation') +
+      c.dim(
+        ` (${interpretation.engine}${interpretation.model ? `, ${interpretation.model}` : ''})`,
+      ),
+    ...wrap(interpretation.summary, 96).map((line) => `  ${line}`),
+    '',
+    ...(recommendations.length > 0
+      ? [
+          c.bold('Recommendations'),
+          ...recommendations.flatMap((rec, i) => [
+            `${c.dim(`${String(i + 1)}.`)} ${c.bold(rec.title)}`,
+            ...wrap(rec.body, 93).map((line) => `   ${line}`),
+            c.dim(`   based on: ${rec.basedOn.join(', ')}`),
+          ]),
+          '',
+        ]
+      : []),
+  ];
+}
 
 export function renderTerminal(
   report: Report,
@@ -59,27 +89,8 @@ export function renderTerminal(
     '',
   );
 
-  const interpretation = report.interpretation;
-  if (interpretation) {
-    push(
-      c.bold('Interpretation') +
-        c.dim(
-          ` (${interpretation.engine}${interpretation.model ? `, ${interpretation.model}` : ''})`,
-        ),
-      ...wrap(interpretation.summary, 96).map((line) => `  ${line}`),
-      '',
-    );
-    if (interpretation.recommendations.length > 0) {
-      push(c.bold('Recommendations'));
-      interpretation.recommendations.forEach((rec, i) => {
-        push(
-          `${c.dim(`${String(i + 1)}.`)} ${c.bold(rec.title)}`,
-          ...wrap(rec.body, 93).map((line) => `   ${line}`),
-          c.dim(`   based on: ${rec.basedOn.join(', ')}`),
-        );
-      });
-      push('');
-    }
+  if (report.interpretation) {
+    push(...renderInterpretation(report.interpretation, c));
   }
 
   const max = options.maxInsights ?? DEFAULT_MAX_INSIGHTS;

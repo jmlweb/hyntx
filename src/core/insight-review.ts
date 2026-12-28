@@ -23,7 +23,10 @@ export function needsVerdict(episode: Episode): boolean {
       return true;
     case EpisodeType.CONTEXT_PRESSURE:
       return episode.confidence < 0.8;
-    default:
+    case EpisodeType.INTERRUPTION:
+    case EpisodeType.TOOL_DENIED:
+    case EpisodeType.READONLY_COMMAND:
+    case EpisodeType.MODEL_SWITCH:
       return false;
   }
 }

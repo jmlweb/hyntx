@@ -92,15 +92,25 @@ export function sanitizeReport(report: Report): Report {
   return sanitizeValue(report, null) as Report;
 }
 
-function buildDataQuality(
-  stats: ReadStats,
-  sessions: readonly Session[],
-  interactive: readonly Session[],
-  typedPrompts: number,
-  periodDays: number,
-  episodes: readonly Episode[],
-  extraNotes: readonly string[],
-): DataQuality {
+type DataQualityInput = {
+  readonly stats: ReadStats;
+  readonly sessions: readonly Session[];
+  readonly interactive: readonly Session[];
+  readonly typedPrompts: number;
+  readonly periodDays: number;
+  readonly episodes: readonly Episode[];
+  readonly extraNotes: readonly string[];
+};
+
+function buildDataQuality({
+  stats,
+  sessions,
+  interactive,
+  typedPrompts,
+  periodDays,
+  episodes,
+  extraNotes,
+}: DataQualityInput): DataQuality {
   // Findings come from interactive work only, so that is what must be enough.
   const interactivePrompts = interactive
     .flatMap((s) => s.turns)
@@ -206,14 +216,14 @@ export function buildReport(options: BuildReportOptions): Report {
     generatedAt: (options.now ?? new Date()).toISOString(),
     period: { from: toDateKey(from), to: toDateKey(to), days: periodDays },
     filters: { project },
-    dataQuality: buildDataQuality(
+    dataQuality: buildDataQuality({
       stats,
       sessions,
       interactive,
-      metrics.overall.typedPrompts,
+      typedPrompts: metrics.overall.typedPrompts,
       periodDays,
       episodes,
-      [
+      extraNotes: [
         ...notes,
         ...(options.historyUnreadable
           ? [
@@ -221,7 +231,7 @@ export function buildReport(options: BuildReportOptions): Report {
             ]
           : []),
       ],
-    ),
+    }),
     metrics,
     daily,
     episodes,

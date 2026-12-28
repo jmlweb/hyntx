@@ -275,14 +275,14 @@ function trendSeries(daily: readonly DailyPoint[]): string {
     renderTimeChart({
       kind: 'bars',
       dates,
-      chart: describeChart(
-        dates,
-        'prompts',
-        'Typed prompts per day',
-        'prompts',
-        daily.map((d) => d.typedPrompts),
-        count,
-      ),
+      chart: describeChart({
+        labels: dates,
+        id: 'prompts',
+        title: 'Typed prompts per day',
+        noun: 'prompts',
+        values: daily.map((d) => d.typedPrompts),
+        formatValue: count,
+      }),
       series: [
         {
           name: 'Typed prompts',
@@ -294,16 +294,17 @@ function trendSeries(daily: readonly DailyPoint[]): string {
     renderTimeChart({
       kind: 'bars',
       dates,
-      chart: describeChart(
-        dates,
-        'tokens',
-        'Tokens per day (input, output, cache writes; cache reads excluded)',
-        'tokens',
-        daily.map(
+      chart: describeChart({
+        labels: dates,
+        id: 'tokens',
+        title:
+          'Tokens per day (input, output, cache writes; cache reads excluded)',
+        noun: 'tokens',
+        values: daily.map(
           (d) => d.tokens.input + d.tokens.output + d.tokens.cacheCreation,
         ),
-        formatTokens,
-      ),
+        formatValue: formatTokens,
+      }),
       series: [
         {
           name: 'Tokens',
@@ -317,18 +318,18 @@ function trendSeries(daily: readonly DailyPoint[]): string {
     renderTimeChart({
       kind: 'line',
       dates,
-      chart: describeChart(
-        dates,
-        'errors',
-        `Tool error rate per day (days with under ${String(MIN_CALLS_FOR_RATE)} calls omitted)`,
-        'error rate',
-        daily.map((d) =>
+      chart: describeChart({
+        labels: dates,
+        id: 'errors',
+        title: `Tool error rate per day (days with under ${String(MIN_CALLS_FOR_RATE)} calls omitted)`,
+        noun: 'error rate',
+        values: daily.map((d) =>
           d.toolCalls >= MIN_CALLS_FOR_RATE
             ? (d.toolErrors / d.toolCalls) * 100
             : null,
         ),
-        (v) => `${String(round(v, 1))}%`,
-      ),
+        formatValue: (v) => `${String(round(v, 1))}%`,
+      }),
       series: [
         {
           name: 'Error rate',
@@ -344,14 +345,16 @@ function trendSeries(daily: readonly DailyPoint[]): string {
     renderTimeChart({
       kind: 'bars',
       dates,
-      chart: describeChart(
-        dates,
-        'friction',
-        'Friction events per day',
-        'events',
-        daily.map((d) => d.corrections + d.interruptions + d.toolDenied),
-        count,
-      ),
+      chart: describeChart({
+        labels: dates,
+        id: 'friction',
+        title: 'Friction events per day',
+        noun: 'events',
+        values: daily.map(
+          (d) => d.corrections + d.interruptions + d.toolDenied,
+        ),
+        formatValue: count,
+      }),
       series: [
         {
           name: 'Corrections',
@@ -374,14 +377,23 @@ function trendSeries(daily: readonly DailyPoint[]): string {
   return `<div class="charts">${charts.join('')}</div>`;
 }
 
-function describeChart(
-  labels: readonly string[],
-  id: string,
-  title: string,
-  noun: string,
-  values: readonly (number | null)[],
-  formatValue: (value: number) => string,
-): ChartFrame {
+type ChartDescription = {
+  readonly labels: readonly string[];
+  readonly id: string;
+  readonly title: string;
+  readonly noun: string;
+  readonly values: readonly (number | null)[];
+  readonly formatValue: (value: number) => string;
+};
+
+function describeChart({
+  labels,
+  id,
+  title,
+  noun,
+  values,
+  formatValue,
+}: ChartDescription): ChartFrame {
   const present = values.filter((v): v is number => v !== null);
   const peak = Math.max(0, ...present);
   const peakIndex = values.findIndex((v) => v === peak);
@@ -456,53 +468,53 @@ function renderHabits(report: Report): string {
   }
   const charts = [
     renderCategoryChart({
-      chart: describeChart(
-        activity.byHour.map((_, h) => `${String(h)}:00`),
-        'hours',
-        'Typed prompts by hour of day (local time)',
-        'prompts',
-        [...activity.byHour],
-        count,
-      ),
+      chart: describeChart({
+        labels: activity.byHour.map((_, h) => `${String(h)}:00`),
+        id: 'hours',
+        title: 'Typed prompts by hour of day (local time)',
+        noun: 'prompts',
+        values: [...activity.byHour],
+        formatValue: count,
+      }),
       labels: activity.byHour.map((_, hour) => String(hour)),
       values: activity.byHour,
       labelEvery: 3,
     }),
     renderCategoryChart({
-      chart: describeChart(
-        [...WEEKDAYS],
-        'weekdays',
-        'Typed prompts by weekday',
-        'prompts',
-        [...activity.byWeekday],
-        count,
-      ),
+      chart: describeChart({
+        labels: [...WEEKDAYS],
+        id: 'weekdays',
+        title: 'Typed prompts by weekday',
+        noun: 'prompts',
+        values: [...activity.byWeekday],
+        formatValue: count,
+      }),
       labels: [...WEEKDAYS],
       values: activity.byWeekday,
     }),
     renderCategoryChart({
-      chart: describeChart(
-        overall.sessionMinutes.buckets.map((b) => b.label),
-        'session-length',
-        'Sessions by active length',
-        'sessions',
-        overall.sessionMinutes.buckets.map((b) => b.count),
-        count,
-      ),
+      chart: describeChart({
+        labels: overall.sessionMinutes.buckets.map((b) => b.label),
+        id: 'session-length',
+        title: 'Sessions by active length',
+        noun: 'sessions',
+        values: overall.sessionMinutes.buckets.map((b) => b.count),
+        formatValue: count,
+      }),
       labels: overall.sessionMinutes.buckets.map((b) => b.label),
       values: overall.sessionMinutes.buckets.map((b) => b.count),
     }),
     ...(responseTime.samples > 0
       ? [
           renderCategoryChart({
-            chart: describeChart(
-              responseTime.buckets.map((b) => b.label),
-              'response-time',
-              'Time before your next prompt',
-              'prompts',
-              responseTime.buckets.map((b) => b.count),
-              count,
-            ),
+            chart: describeChart({
+              labels: responseTime.buckets.map((b) => b.label),
+              id: 'response-time',
+              title: 'Time before your next prompt',
+              noun: 'prompts',
+              values: responseTime.buckets.map((b) => b.count),
+              formatValue: count,
+            }),
             labels: responseTime.buckets.map((b) => b.label),
             values: responseTime.buckets.map((b) => b.count),
           }),
