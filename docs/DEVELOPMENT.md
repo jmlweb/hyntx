@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js 22 or later (`.nvmrc`)
+- Node.js 22.22.2 or later in the 22 line (`.nvmrc`), 24.15 or later in the 24 line, or 26 and up. The development dependencies need this, and `engine-strict` in `.npmrc` enforces it. The published package runs on Node.js 22.0 and up
 - pnpm 9 (`packageManager` in `package.json`)
 - Claude Code, to test the plugin and the default interpretation engine
 - Ollama, only to test `--engine ollama`

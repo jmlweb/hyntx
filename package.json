@@ -46,6 +46,7 @@
     "@jmlweb/commitlint-config": "^4.1.1",
     "@jmlweb/oxfmt-config-base": "^0.2.3",
     "@jmlweb/oxlint-config-node": "^0.1.4",
+    "@jmlweb/tsconfig-base": "^3.0.0",
     "@jmlweb/tsconfig-node": "^3.0.0",
     "@jmlweb/tsdown-config-base": "^0.2.4",
     "@jmlweb/vitest-config": "^3.0.4",

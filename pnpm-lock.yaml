@@ -47,6 +47,9 @@ importers:
       '@jmlweb/oxlint-config-node':
         specifier: ^0.1.4
         version: 0.1.4(eslint-plugin-n@18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(oxlint-tsgolint@7.1.2000)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
+      '@jmlweb/tsconfig-base':
+        specifier: ^3.0.0
+        version: 3.0.0
       '@jmlweb/tsconfig-node':
         specifier: ^3.0.0
         version: 3.0.0(@jmlweb/tsconfig-base@3.0.0)(typescript@6.0.3)

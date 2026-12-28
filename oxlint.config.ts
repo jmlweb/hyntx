@@ -6,6 +6,13 @@ export default defineConfig({
   options: {
     typeAware: true,
   },
+  // typescript-eslint's presets enable these; the shared Oxlint config does not
+  rules: {
+    'eslint/no-var': 'error',
+    'eslint/prefer-const': 'error',
+    'eslint/prefer-rest-params': 'error',
+    'eslint/prefer-spread': 'error',
+  },
   overrides: [
     {
       // Standalone scripts that report their result through the exit code
