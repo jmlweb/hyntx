@@ -1,3 +1,20 @@
+## [4.1.20](https://github.com/jmlweb/hyntx/compare/v4.1.19...v4.1.20) (2026-12-28)
+
+### Code Refactoring
+
+- prepare for the stricter shared lint rules ([9fd5173](https://github.com/jmlweb/hyntx/commit/9fd5173c285a85a0fec9354ede1b8fc8afa6ca4b))
+
+### Tests
+
+- let Vitest choose its reporter ([4782a48](https://github.com/jmlweb/hyntx/commit/4782a484ccbad0e310c307398c2cc39487051833))
+
+### Chores
+
+- **deps:** upgrade @jmlweb/tsconfig-base to 3.0.0 ([12c0744](https://github.com/jmlweb/hyntx/commit/12c074499225743a6bb3b80bbb0f677cd83c56ec))
+- **deps:** upgrade the shared jmlweb configs ([11ed26d](https://github.com/jmlweb/hyntx/commit/11ed26d94ca791adc503ac18dec9aef33794f89e))
+- move to the recommended jmlweb tooling ([fbbf7e7](https://github.com/jmlweb/hyntx/commit/fbbf7e70bd534ec3998bf7d1a60eaa49765d27d7))
+- restore lint rules lost in the Oxlint move ([fe026a7](https://github.com/jmlweb/hyntx/commit/fe026a7e56caa9728fd7b5385875e4ba732e539e))
+
 ## [4.1.19](https://github.com/jmlweb/hyntx/compare/v4.1.18...v4.1.19) (2026-12-28)
 
 ### Bug Fixes
