@@ -992,6 +992,58 @@ describe('provider tokens and secret assignments', () => {
     });
   });
 
+  describe('Atlassian API tokens', () => {
+    // Built at runtime so this file does not trip GitHub secret scanning.
+    const prefix = ['ATA', 'TT3xFfGF0'].join('');
+    const body =
+      'T5JNjRz8bXo0v-4M8o7xYzZ8_Q1pYk3EjNcZpQ9xHkR7vLmT2sWqA1bC3dE5f' +
+      'G7hI9jK0lM2nO4pQ6rS8tU0vW2xY4z';
+    const token = `${prefix}${body}=A1B2C3D4`;
+
+    it.each([
+      ['with its checksum', token],
+      ['with a URL-encoded checksum', `${prefix}${body}%3DA1B2C3D4`],
+      ['without a checksum', `${prefix}${body}`],
+      ['with - and _ every few characters', `${prefix}ab-cd_ef-gh_ij=0A1B2C3D`],
+      ['cut short', `${prefix}abcdefghij`],
+      ['with a body ending in -', `${prefix}${body}-=A1B2C3D4`],
+    ])('redacts a token %s as one placeholder', (_label, value) => {
+      expect(sanitize(value).text).toBe('[REDACTED_ATLASSIAN_TOKEN]');
+      expect(sanitize(`token ${value}, next`).text).toBe(
+        'token [REDACTED_ATLASSIAN_TOKEN], next',
+      );
+    });
+
+    it.each([
+      [
+        `Authorization: Bearer ${token}`,
+        'Authorization: Bearer [REDACTED_ATLASSIAN_TOKEN]',
+      ],
+      [
+        `export JIRA_API_TOKEN=${token} && run`,
+        'export JIRA_API_TOKEN=[REDACTED_ATLASSIAN_TOKEN] && run',
+      ],
+      [`{"key": "${token}"}`, '{"key": "[REDACTED_ATLASSIAN_TOKEN]"}'],
+    ])('leaves no body or checksum fragment in context', (input, expected) => {
+      expect(sanitize(input).text).toBe(expected);
+    });
+
+    it('leaves no fragment in curl -u and URL credentials', () => {
+      const texts = [
+        `curl -u me@example.com:${token} https://x.atlassian.net/rest`,
+        `git clone https://me:${token}@bitbucket.org/team/repo.git`,
+      ].map((input) => sanitize(input).text);
+      for (const text of texts) {
+        expect(text).not.toMatch(/ATATT|T5JNjRz8|4M8o7x|Q1pYk3|A1B2C3D4/);
+      }
+    });
+
+    it('keeps a prefix that carries no token', () => {
+      const text = `Tokens start with ATATT or ${prefix} today`;
+      expect(sanitize(text).text).toBe(text);
+    });
+  });
+
   describe('Databricks and Square tokens', () => {
     // Built at runtime so this file does not trip GitHub secret scanning.
     const hexBody = '1a2b3c4d5e6f7a8b'.repeat(2);

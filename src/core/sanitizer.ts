@@ -55,6 +55,21 @@ function redactAWSCredentials(text: string): string {
 }
 
 /**
+ * Redacts Atlassian API tokens (ATATT...): a base64url body, then = (or %3D in
+ * a URL) and a checksum. Runs before the Bearer rule, whose alphabet allows =
+ * only at the end and would leave the checksum behind.
+ *
+ * @param text - Text to process
+ * @returns Text with Atlassian API tokens redacted
+ */
+function redactAtlassianTokens(text: string): string {
+  return text.replace(
+    /\bATATT[A-Za-z0-9_-]{15,}(?:(?:=|%3[Dd])[A-Za-z0-9_-]+)?/g,
+    '[REDACTED_ATLASSIAN_TOKEN]',
+  );
+}
+
+/**
  * Redacts Bearer tokens.
  *
  * @param text - Text to process
@@ -1008,6 +1023,7 @@ export function sanitize(text: string): SanitizeResult {
   sanitized = redactOpenAIKeys(sanitized);
   sanitized = redactAnthropicKeys(sanitized);
   sanitized = redactAWSCredentials(sanitized);
+  sanitized = redactAtlassianTokens(sanitized);
   sanitized = redactBearerTokens(sanitized);
   sanitized = redactProviderTokens(sanitized);
   sanitized = redactCommandLineSecrets(sanitized);
