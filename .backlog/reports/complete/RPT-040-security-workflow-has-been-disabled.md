@@ -3,8 +3,10 @@ id: RPT-040
 title: Security workflow has been disabled since June 2026, so CI runs no dependency audit
 type: security
 severity: medium
-status: pending
+status: triaged
 created: 2026-12-28
+triaged: 2026-12-31
+task-id: TSK-041
 ---
 
 ## Summary
