@@ -1,3 +1,14 @@
+## [4.1.21](https://github.com/jmlweb/hyntx/compare/v4.1.20...v4.1.21) (2026-12-31)
+
+### Bug Fixes
+
+- **sanitizer:** redact whole Atlassian API tokens (TSK-023) ([#136](https://github.com/jmlweb/hyntx/issues/136)) ([3bafd0f](https://github.com/jmlweb/hyntx/commit/3bafd0f9def82ab9f99fc9778bb1bc118d222fa5))
+
+### Chores
+
+- **backlog:** file and triage RPT-041 to RPT-043, triage RPT-040 ([#135](https://github.com/jmlweb/hyntx/issues/135)) ([ae655f6](https://github.com/jmlweb/hyntx/commit/ae655f6c3eb6baa3af14c654989be22bd490888d))
+- **backlog:** file TSK-040 and RPT-040, log progress on TSK-003 ([306a967](https://github.com/jmlweb/hyntx/commit/306a967f39b7b6cb04df045831603e34deda1114))
+
 ## [4.1.20](https://github.com/jmlweb/hyntx/compare/v4.1.19...v4.1.20) (2026-12-28)
 
 ### Code Refactoring
