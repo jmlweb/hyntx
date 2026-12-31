@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 21 |
+| Pending | 25 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 19 |
@@ -38,6 +38,10 @@ _No active tasks._
 | TSK-038 | Fix: Model-switch detection mixes in subagent models and cache writes, so it misses real switches and inflates others | P3 |  | 2026-12-28 |
 | TSK-039 | Fix: Projects outside home with the same folder name are merged, and one project's deny rules are ignored | P4 |  | 2026-12-28 |
 | TSK-040 | Split the large core files to clear the 9 size and complexity lint warnings | P3 | refactor, lint, core | 2026-12-28 |
+| TSK-041 | Fix: Security workflow has been disabled since June 2026, so CI runs no dependency audit | P3 |  | 2026-12-31 |
+| TSK-042 | Fix: Hook messages containing a pipe are cut, so the suggested CLAUDE.md rule loses its meaning | P3 |  | 2026-12-31 |
+| TSK-043 | Fix: Compactions copied into a resumed session are counted again | P3 |  | 2026-12-31 |
+| TSK-044 | Fix: Compressed IPv6 addresses such as 2001:db8::1 are not redacted | P4 |  | 2026-12-31 |
 
 ## Recently Completed
 
